@@ -17,8 +17,8 @@ Watch the terminal for any Tera/template errors (I couldn't run `zola` in my env
 |------|--------|
 | `content/_index.md` | Homepage is now data-driven. Frontmatter `[extra]` holds the intro line, service cards, stats, and CTA. The three narrative sections are wrapped in `{% band() %}` shortcodes (alternating backgrounds + a photo each). |
 | `themes/polyculture/templates/index.html` | Renders hero + scroll cue, intro band, service-card grid, the prose bands, stats strip, and a slate CTA band — all from the frontmatter above. |
-| `themes/polyculture/templates/shortcodes/band.html` | New. Full-width section band with optional side image. Keeps prose in markdown. |
-| `themes/polyculture/templates/shortcodes/figure.html` | New. Captioned image for use anywhere in body markdown. |
+| `themes/polyculture/templates/components.html` (`band`) | New. Full-width section band with optional side image. Keeps prose in markdown. |
+| `themes/polyculture/templates/components.html` (`figure`) | New. Captioned image for use anywhere in body markdown. |
 | `themes/polyculture/sass/css/main.scss` | Appended styles: bands, service cards, stats, intro, CTA, eyebrow labels, figures, scroll cue. Uses the existing color vars; fuchsia + electric blue now actually appear. |
 | `CLAUDE.md` | Typography spec updated: headings are now **Figtree** (was Fraunces), per your call. Body stays Source Serif 4. |
 | `content/services.md`, `content/about.md` | Contact email aligned to `devon@`. |
@@ -35,10 +35,10 @@ Watch the terminal for any Tera/template errors (I couldn't run `zola` in my env
 
 **Narrative prose + photos** — `content/_index.md` body. Each section is:
 ```
-{% band(bg="cream", image="/images/your_photo.jpeg", image_alt="...", image_side="right") %}
+{% <band bg="cream" image="/images/your_photo.jpeg" image_alt="..." image_side="right"> %}
 ## Heading
 Markdown prose...
-{% end %}
+{% </band> %}
 ```
 - `bg` = `cream` | `white` | `mist`
 - `image_side` = `left` | `right`
@@ -51,7 +51,7 @@ Markdown prose...
 
 To add a captioned photo elsewhere (e.g. About page):
 ```
-{{ figure(src="/images/devon_in_corn.jpeg", alt="...", caption="...") }}
+{{ <figure src="/images/devon_in_corn.jpeg" alt="..." caption="..." /> }}
 ```
 
 ## Still open / your call

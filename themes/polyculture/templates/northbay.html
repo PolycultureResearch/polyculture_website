@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{# Hub page for the Sustainable North Bay section: intro, map preview,
-   and the list of series articles. Used by content/sustainable-northbay/_index.md. #}
+{# Sustainable North Bay: an introduction, then the list of series articles.
+   Used by content/sustainable-northbay/_index.md. #}
 
 {% block title %}{{ section.title }}{% endblock %}
 
@@ -13,53 +13,32 @@
 <article class="page northbay">
   <header class="page__header">
     <div class="container">
-      <span class="eyebrow">A Polyculture Research project</span>
       <h1 class="page__title">{{ section.title }}</h1>
-      {% if section.description %}
-      <p class="page__description">{{ section.description }}</p>
-      {% endif %}
     </div>
   </header>
 
   <div class="container">
-    {% if section.content %}
-    <div class="content northbay__intro">
+    <div class="content">
       {{ section.content | safe }}
-    </div>
-    {% endif %}
-
-    {# Live preview of the map. The whole frame is a link, so the page
-       scrolls normally and the map opens full-screen on click. #}
-    <section class="northbay__map" aria-labelledby="northbay-map-heading">
-      <h2 id="northbay-map-heading">The map</h2>
-      <p>{{ section.extra.map_blurb }}</p>
-      <a class="map-preview" href="{{ get_url(path='sustainable-northbay/map/') }}">
-        <iframe src="{{ get_url(path='sustainable-northbay/map/') }}" title="Preview of the North Bay Sustainable Business Map" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-        <span class="map-preview__cta button button--primary">Open the map</span>
-      </a>
-    </section>
-
-    <section class="northbay__series" aria-labelledby="northbay-series-heading">
-      <h2 id="northbay-series-heading">The series</h2>
-      {% if section.extra.series_blurb %}
-      <p>{{ section.extra.series_blurb }}</p>
+      {% if section.extra.signature %}
+      <p class="northbay__signature">{{ section.extra.signature }}</p>
       {% endif %}
 
-      <div class="post-list">
+      <div class="post-list northbay__articles">
         {% for page in section.pages %}
         <article class="post-card{% if not page.extra.image %} post-card--no-image{% endif %}">
           {% if page.extra.image %}
           <a href="{{ page.permalink }}" class="post-card__image">
-            <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.image_alt | default(value=page.title) }}">
+            <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.image_alt | default(value=page.title) }}" loading="lazy">
           </a>
           {% endif %}
           <div class="post-card__content">
-            {% if page.extra.company %}
-            <div class="post-card__tags"><span>{{ page.extra.company }}</span></div>
+            {% if page.extra.kicker %}
+            <div class="post-card__tags"><span>{{ page.extra.kicker }}</span></div>
             {% endif %}
-            <h3 class="post-card__title">
+            <h2 class="post-card__title">
               <a href="{{ page.permalink }}">{{ page.title }}</a>
-            </h3>
+            </h2>
             {% if page.description %}
             <p class="post-card__excerpt">{{ page.description }}</p>
             {% endif %}
@@ -70,7 +49,7 @@
         </article>
         {% endfor %}
       </div>
-    </section>
+    </div>
   </div>
 </article>
 {% endblock %}

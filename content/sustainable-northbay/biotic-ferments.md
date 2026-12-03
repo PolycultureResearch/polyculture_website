@@ -1,14 +1,18 @@
 +++
-title = "\"From California soils to California soils\": Ryan Johnston of Biotic Ferments"
-description = "Ryan Johnston and his brother Adam ferment kvass and coconut-sugar sodas in Petaluma. He talks about sourcing at an in-between scale, and why he is careful not to overstate his sustainability claims."
+title = "From California Soils to California Soils"
+description = "Ryan Johnston ferments kvass from the broken carrots a giant organic farm can't sell, then trucks the spent ones to a local farm for the goats and pigs. He is just as careful about the sustainability claims he won't make."
 date = 2026-12-02
 
 [extra]
+# Shown in pink above the title.
+kicker = "Ryan Johnston of Biotic Ferments"
 company = "Biotic Ferments"
 interviewee = "Ryan Johnston"
 location = "Petaluma"
 # porches_url = ""   # link to this piece on Porches, once you have it
-# image = "/images/..."   # lead photo, also used when the article is shared
+# Thumbnail on the series page, lead image here, and the share image.
+image = "/images/sustainable-northbay/ryan-johnston-biotic-ferments.jpeg"
+image_alt = "Ryan Johnston in front of a steel fermentation tank at Biotic Ferments"
 +++
 
 Ryan Johnston and his brother Adam run Biotic Ferments, making kvass from beets and carrots, and sodas fermented from coconut sugar, in a facility off of North McDowell. They were featured [on Porches on October 6](https://www.porches.app/petaluma/posts/a-local-take-on-gut-health-3x87). They walk their talk of sustainability, with most of their ingredients (and all of their fermentable ones) coming from organic farms, and regenerative organic ones where possible. The fermented carrots and beets, the citrus peels and other residues get trucked back to local farms where they make the goats' and pigs' day. They've got a rigorous B Corp certification. It's a growing business, with expanding distribution across the country, and I wanted to hear about how they are managing growth and sustainability. Ryan invited me to the production facility for a tour and conversation. 

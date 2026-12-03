@@ -1,4 +1,5 @@
 +++
+aliases = ["/projects/carbon-accounting/"]
 date = "2024-03-05"
 title = "Supply Chain Carbon Accounting"
 description = "Sustainability Metrics — Manufacturing"

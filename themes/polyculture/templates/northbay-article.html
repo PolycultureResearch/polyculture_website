@@ -2,6 +2,7 @@
 
 {# One article in the Sustainable North Bay series.
    Front matter [extra] fields, all optional:
+   - kicker                           pink line above the title, e.g. "Ryan Johnston of Biotic Ferments"
    - company, interviewee, location   shown in the "About" box
    - company_url                      the company's website
    - porches_url                      link to the version that ran on Porches
@@ -19,7 +20,8 @@
   <header class="post__header">
     <div class="container">
       <div class="post__tags">
-        <a href="{{ hub.permalink }}">{{ hub.title }}</a>
+        {% if page.extra.kicker %}<span>{{ page.extra.kicker }}</span>
+        {% else %}<a href="{{ hub.permalink }}">{{ hub.title }}</a>{% endif %}
       </div>
 
       <h1 class="post__title">{{ page.title }}</h1>

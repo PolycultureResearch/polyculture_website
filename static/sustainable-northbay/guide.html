@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustainability Commitments Guide</title>
+<meta name="description" content="What the certifications and ownership structures on the North Bay Sustainable Business Map require, who checks them, and how to look them up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  /* Same palette and type as the map (map/_template.html). */
+  :root {
+    --surface: #faf7f2;
+    --panel: #ffffff;
+    --ink: #1e1e1e;
+    --ink-2: #3d4f5f;
+    --ink-3: #8a8681;
+    --hairline: #e8e4dc;
+    --tint: #f4f2ec;
+    --link: #2d9cdb;
+    --brand: #ff2e7e;
+    --g-farm: #a1790c;
+    --g-company: #394c94;
+    --g-place: #057558;
+    --g-water: #3193b3;
+    --g-own: #3d4f5f;
+    --shadow: 0 2px 10px rgba(20,20,15,.08), 0 0 0 1px rgba(20,20,15,.05);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0; background: var(--surface); color: var(--ink);
+    font: 15px/1.55 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--link); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .serif { font-family: "Source Serif 4", Georgia, serif; }
+
+  /* header (matches the map) */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    padding: 10px 16px 8px; border-bottom: 1px solid var(--hairline); background: var(--surface);
+  }
+  header.top .t { font-family: "Source Serif 4", Georgia, serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  header.top .spacer { flex: 1; }
+  header.top nav { display: flex; gap: 14px; font-size: 12.5px; }
+  header.top nav a { color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(61,79,95,.4); text-underline-offset: 2px; }
+  .brand-link { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--brand); text-decoration: none; white-space: nowrap; }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* intro */
+  .hero { padding: 48px 0 28px; max-width: 760px; }
+  .kicker { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 650; margin: 0 0 10px; }
+  .hero h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 16px; }
+  .hero p { font-size: 17px; color: var(--ink-2); margin: 0 0 12px; }
+  .two-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 8px; }
+  .kind { display: block; background: var(--panel); border-radius: 12px; box-shadow: var(--shadow); padding: 16px 18px; text-decoration: none; color: inherit; }
+  .kind:hover { box-shadow: 0 4px 16px rgba(20,20,15,.12), 0 0 0 1px rgba(20,20,15,.06); }
+  .kind b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .kind span { color: var(--ink-2); font-size: 14px; }
+  .kind .go { display: block; margin-top: 8px; color: var(--link); font-size: 13px; font-weight: 600; }
+
+  /* section heads */
+  section.part { padding-top: 40px; }
+  .part-head { border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 18px; max-width: 760px; }
+  .part-head .num { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .part-head h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; margin: 4px 0 10px; letter-spacing: -0.01em; }
+  .part-head p { color: var(--ink-2); margin: 0 0 10px; font-size: 16px; }
+  h3.sub { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin: 36px 0 12px; }
+
+  /* coverage matrix */
+  figure { margin: 0; }
+  .fig { background: var(--panel); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 18px 14px; }
+  .fig-title { font-weight: 650; font-size: 15px; margin: 0 0 2px; }
+  .fig-note { color: var(--ink-3); font-size: 12.5px; margin: 0 0 14px; }
+  table.matrix { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .matrix th, .matrix td { padding: 6px 4px; border-bottom: 1px solid var(--hairline); }
+  .matrix thead th { font-size: 11px; font-weight: 650; color: var(--ink-2); text-align: center; vertical-align: bottom; line-height: 1.2; }
+  .matrix thead th:first-child { text-align: left; }
+  .matrix tbody th { text-align: left; font-weight: 500; white-space: nowrap; }
+  .matrix tbody th a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+  .matrix tbody th a:hover { text-decoration: underline; }
+  .matrix td { text-align: center; }
+  .matrix tr.grp td { border-bottom: none; padding: 14px 4px 4px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+  .dot.off { width: 5px; height: 5px; background: var(--hairline); }
+  .matrix .who { text-align: left; color: var(--ink-2); font-size: 12px; white-space: nowrap; padding-left: 12px; }
+  .swatch { width: 9px; height: 9px; border-radius: 2px; flex: 0 0 auto; }
+  .tags { display: none; }
+
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 20px 16px; border-top: 4px solid var(--g); display: flex; flex-direction: column; }
+  .card .grp-label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--g); margin: 0 0 6px; }
+  .card h4 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
+  .card .by { color: var(--ink-3); font-size: 13px; margin: 3px 0 0; }
+  .card .formerly { display: inline-block; font-size: 11.5px; color: #7a5b12; background: #f7efdd; border: 1px solid #e8d9b4; border-radius: 5px; padding: 1px 7px; margin-top: 8px; }
+  .card .one { font-size: 15.5px; margin: 12px 0 14px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 0 0 14px; padding: 12px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .facts div { font-size: 13.5px; }
+  .facts .k { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 700; margin-bottom: 1px; }
+  .card .req-h { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 700; margin: 0 0 6px; }
+  .card ul { margin: 0 0 12px; padding-left: 18px; font-size: 14px; }
+  .card li { margin-bottom: 5px; }
+  .know { background: var(--tint); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; margin: 0 0 12px; color: var(--ink-2); }
+  .know b { color: var(--ink); }
+  .onmap { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--hairline); font-size: 13.5px; }
+  .onmap .n { font-weight: 700; }
+  .onmap .ex { color: var(--ink-2); }
+  .onmap .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 13px; font-weight: 600; }
+  .onmap .links a { text-decoration: none; }
+  .onmap .links a:hover { text-decoration: underline; }
+  details.src { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+  details.src summary { cursor: pointer; }
+  details.src a { word-break: break-all; }
+  details.src ul { padding-left: 16px; margin: 6px 0 0; font-size: 12px; }
+
+  /* compact cards */
+  .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .mini { background: var(--panel); border-radius: 12px; box-shadow: var(--shadow); padding: 14px 16px 12px; border-left: 4px solid var(--g); display: flex; flex-direction: column; }
+  .mini h4 { font-size: 15.5px; margin: 0; line-height: 1.25; }
+  .mini .by { color: var(--ink-3); font-size: 12px; margin: 2px 0 8px; }
+  .mini p { font-size: 13.5px; margin: 0 0 8px; }
+  .mini .meta { font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; }
+  .mini .meta b { color: var(--ink); font-weight: 600; }
+  .mini .foot { margin-top: auto; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .mini .foot a { font-weight: 600; text-decoration: none; }
+  .mini .foot .cnt { color: var(--ink-3); }
+
+  /* confused pairs */
+  .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pair { background: var(--panel); border-radius: 12px; box-shadow: var(--shadow); padding: 16px 18px; }
+  .pair h4 { font-size: 15.5px; margin: 0 0 10px; }
+  .pair .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; margin-bottom: 10px; }
+  .pair .side { background: var(--tint); border-radius: 8px; padding: 9px 11px; font-size: 13px; }
+  .pair .side b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  .pair .ne { align-self: center; color: var(--ink-3); font-weight: 700; font-size: 18px; }
+  .pair p { font-size: 13.5px; color: var(--ink-2); margin: 0; }
+
+  /* ownership figure */
+  .control { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ctl { border-radius: 10px; background: var(--tint); padding: 12px 12px 10px; }
+  .ctl .who { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+  .ctl .lock { font-weight: 650; font-size: 14px; margin: 0 0 8px; line-height: 1.3; }
+  .ctl a { display: block; font-size: 13px; text-decoration: none; padding: 3px 0; border-top: 1px solid var(--hairline); color: var(--ink); }
+  .ctl a:hover { color: var(--link); }
+
+  /* easement diagram */
+  .easement svg { width: 100%; height: auto; display: block; }
+  .easement .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+  .easement .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .ez-mobile { display: none; }
+  .ez-row { border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 8px; color: var(--ink-2); }
+  .ez-row b { display: block; color: var(--ink); }
+  .ez-row.keep { background: #e7efe3; border: 1px solid #85a389; }
+  .ez-row.sold { background: #fff; border: 1.5px dashed #3d4f5f; }
+  .ez-mobile p { font-size: 13.5px; color: var(--ink-2); margin: 4px 0 0; }
+  @media (max-width: 719px) { .easement svg { display: none; } .ez-mobile { display: block; } }
+  .callout { max-width: 760px; border-left: 3px solid var(--ink-2); padding: 4px 0 4px 16px; margin: 22px 0; color: var(--ink-2); font-size: 15.5px; }
+  .callout b { color: var(--ink); }
+
+  footer.end { max-width: 760px; margin: 56px 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 13px; color: var(--ink-3); }
+  footer.end p { margin: 0 0 8px; }
+
+  @media (max-width: 860px) {
+    .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .control { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 719px) {
+    body { font-size: 14.5px; }
+    header.top nav .wide { display: none; }
+    .hero { padding-top: 28px; }
+    .hero p { font-size: 16px; }
+    .two-kinds, .cards, .pairs, .mini-grid, .control { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .pair .vs { grid-template-columns: 1fr; }
+    .pair .ne { display: none; }
+    /* matrix collapses into a list with coverage tags */
+    .matrix thead, .matrix td { display: none; }
+    .matrix tr { display: block; border-bottom: 1px solid var(--hairline); padding: 8px 0; }
+    .matrix tr.grp { border-bottom: none; padding-bottom: 0; }
+    .matrix tr.grp td { display: block; }
+    .matrix tbody th { display: block; border: none; padding: 0; white-space: normal; }
+    .matrix .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .matrix .tags span { font-size: 11.5px; border: 1px solid var(--hairline); border-radius: 999px; padding: 1px 8px; color: var(--ink-2); }
+    .matrix .tags .w { border: none; padding-left: 0; color: var(--ink-3); }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="t" href="index.html">North Bay Sustainable Business Map</a>
+  <span class="spacer"></span>
+  <nav>
+    <a class="wide" href="#certifications">Certifications</a>
+    <a class="wide" href="#ownership">Ownership &amp; land</a>
+    <a href="index.html">&larr; Back to the map</a>
+  </nav>
+  <a class="brand-link" href="https://polycultureresearch.com" target="_blank" rel="noopener">Polyculture Research</a>
+</header>
+
+<main>
+  <div class="hero">
+    <p class="kicker">A guide to the commitments on the map</p>
+    <h1>Sustainability commitments you can check</h1>
+    <p>Every business on the <a href="index.html">North Bay Sustainable Business Map</a> has made a commitment that someone outside the business can look up. This guide explains what each one requires, who checks it, and where to look it up.</p>
+    <p>There are two broad kinds. A <b>certification</b> is granted by an outside body that sets a standard, inspects against it, and can take it away. An <b>ownership structure</b> writes the commitment into who owns the business, or into the deed to its land.</p>
+    <div class="two-kinds">
+      <a class="kind" href="#certifications"><b>Certifications</b><span>B Corp, organic, biodynamic, Climate Label, 1% for the Planet, Fair Trade, Green Business and more.</span><span class="go">What each one requires &darr;</span></a>
+      <a class="kind" href="#ownership"><b>Ownership &amp; land</b><span>Employee ownership, cooperatives, benefit corporations, nonprofit ownership and conservation easements.</span><span class="go">How each one locks in a mission &darr;</span></a>
+    </div>
+  </div>
+
+  <!-- ═══════════ Part 1 ═══════════ -->
+  <section class="part" id="certifications">
+    <div class="part-head">
+      <div class="num">Part one</div>
+      <h2>Certifications</h2>
+      <p>Each label below examines a different part of a business. Some look at a farm's soil, others at a company's whole payroll, others only at what it gives away. The chart shows which parts each one covers and who checks.</p>
+    </div>
+
+    <figure class="fig">
+      <p class="fig-title">What each certification covers</p>
+      <p class="fig-note">A dot means the standard sets requirements in that area. It says nothing about how demanding those requirements are; see each card for the specifics.</p>
+      <table class="matrix" id="matrix"></table>
+    </figure>
+
+    <h3 class="sub">The main certifications on the map</h3>
+    <div class="cards" id="cards-main"></div>
+
+    <h3 class="sub">Other certifications you'll see</h3>
+    <div class="mini-grid" id="cards-more"></div>
+
+    <h3 class="sub" id="confused">Often confused</h3>
+    <div class="pairs" id="pairs"></div>
+  </section>
+
+  <!-- ═══════════ Part 2 ═══════════ -->
+  <section class="part" id="ownership">
+    <div class="part-head">
+      <div class="num">Part two</div>
+      <h2>Ownership &amp; land</h2>
+      <p>A certification lasts as long as the business keeps renewing it. Some commitments are built into the business itself: who owns it, what its charter obliges the directors to weigh, or what may legally happen to its land. These tend to outlast a change of management, because undoing them takes a vote, a court, or in some cases is not possible at all.</p>
+      <p>These structures are about who holds control, and they don't certify environmental performance. An employee-owned company is not automatically a green one. On this map they appear alongside a certification or a documented practice.</p>
+    </div>
+
+    <figure class="fig">
+      <p class="fig-title">Who holds control, and what keeps the commitment in place</p>
+      <p class="fig-note">Click any structure for details.</p>
+      <div class="control" id="control"></div>
+    </figure>
+
+    <h3 class="sub">The structures</h3>
+    <div class="cards" id="cards-own"></div>
+
+    <h3 class="sub" id="easement">How an agricultural conservation easement works</h3>
+    <figure class="fig easement">
+      <p class="fig-title">Owning land comes with a bundle of rights. An easement permanently removes some of them.</p>
+      <p class="fig-note">The pattern used by Marin Agricultural Land Trust (MALT) and the Sonoma County Agricultural Preservation and Open Space District.</p>
+      <svg viewBox="0 0 960 300" role="img" aria-labelledby="ez-t ez-d">
+        <title id="ez-t">Bundle of property rights under a conservation easement</title>
+        <desc id="ez-d">The family keeps the rights to farm, live on, sell and pass on the ranch. The right to subdivide and develop is sold to the land trust and retired permanently. The trust monitors the property and can enforce the easement against any future owner.</desc>
+        <g font-family="Figtree, system-ui, sans-serif">
+          <text x="0" y="22" font-size="13" font-weight="700" fill="#8a8681" letter-spacing="1">THE RANCH</text>
+          <!-- family-held rights -->
+          <g>
+            <rect x="0" y="36" width="170" height="74" rx="8" fill="#e7efe3" stroke="#85a389"/>
+            <text x="85" y="68" text-anchor="middle" font-size="15" font-weight="650" fill="#1e1e1e">Farm &amp; graze it</text>
+            <text x="85" y="90" text-anchor="middle" font-size="12.5" fill="#3d4f5f">keeps</text>
+            <rect x="180" y="36" width="170" height="74" rx="8" fill="#e7efe3" stroke="#85a389"/>
+            <text x="265" y="68" text-anchor="middle" font-size="15" font-weight="650" fill="#1e1e1e">Live on it</text>
+            <text x="265" y="90" text-anchor="middle" font-size="12.5" fill="#3d4f5f">keeps</text>
+            <rect x="360" y="36" width="170" height="74" rx="8" fill="#e7efe3" stroke="#85a389"/>
+            <text x="445" y="68" text-anchor="middle" font-size="15" font-weight="650" fill="#1e1e1e">Sell it</text>
+            <text x="445" y="90" text-anchor="middle" font-size="12.5" fill="#3d4f5f">keeps (easement goes with it)</text>
+            <rect x="540" y="36" width="170" height="74" rx="8" fill="#e7efe3" stroke="#85a389"/>
+            <text x="625" y="68" text-anchor="middle" font-size="15" font-weight="650" fill="#1e1e1e">Pass it to heirs</text>
+            <text x="625" y="90" text-anchor="middle" font-size="12.5" fill="#3d4f5f">keeps</text>
+          </g>
+          <!-- retired right -->
+          <rect x="720" y="36" width="240" height="74" rx="8" fill="#fff" stroke="#3d4f5f" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="840" y="64" text-anchor="middle" font-size="15" font-weight="650" fill="#1e1e1e">Subdivide &amp; develop it</text>
+          <text x="840" y="86" text-anchor="middle" font-size="12.5" fill="#3d4f5f">sold to the land trust</text>
+
+          <!-- brackets -->
+          <path d="M4 124 v10 h702 v-10" fill="none" stroke="#85a389" stroke-width="1.5"/>
+          <path d="M724 124 v10 h232 v-10" fill="none" stroke="#3d4f5f" stroke-width="1.5"/>
+          <line x1="355" y1="134" x2="355" y2="158" stroke="#85a389" stroke-width="1.5"/>
+          <line x1="840" y1="134" x2="840" y2="158" stroke="#3d4f5f" stroke-width="1.5"/>
+
+          <!-- who -->
+          <rect x="190" y="158" width="330" height="82" rx="10" fill="#fff" stroke="#e8e4dc"/>
+          <text x="355" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1e1e">The family</text>
+          <text x="355" y="208" text-anchor="middle" font-size="12.5" fill="#3d4f5f">still owns and runs the ranch,</text>
+          <text x="355" y="225" text-anchor="middle" font-size="12.5" fill="#3d4f5f">and is paid for the rights it gave up</text>
+
+          <rect x="690" y="158" width="270" height="82" rx="10" fill="#fff" stroke="#e8e4dc"/>
+          <text x="825" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1e1e">The land trust</text>
+          <text x="825" y="208" text-anchor="middle" font-size="12.5" fill="#3d4f5f">holds the easement, monitors</text>
+          <text x="825" y="225" text-anchor="middle" font-size="12.5" fill="#3d4f5f">the land, and can enforce it</text>
+
+          <!-- payment arrow -->
+          <path d="M688 214 C 610 214, 600 214, 524 214" fill="none" stroke="#a1790c" stroke-width="1.8" marker-end="url(#ah)"/>
+          <text x="606" y="206" text-anchor="middle" font-size="12" font-weight="650" fill="#a1790c">payment</text>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a1790c"/></marker></defs>
+
+          <text x="480" y="282" text-anchor="middle" font-size="13" fill="#3d4f5f">The restriction is recorded on the deed and binds every future owner, permanently.</text>
+        </g>
+      </svg>
+      <div class="ez-mobile">
+        <div class="ez-row keep"><b>The family keeps</b>the right to farm and graze it, live on it, sell it, and pass it to heirs. It still owns and runs the ranch.</div>
+        <div class="ez-row sold"><b>Sold to the land trust</b>the right to subdivide and develop it, which is retired. The family is paid for it. The trust monitors the land and can enforce the easement.</div>
+        <p>The restriction is recorded on the deed and binds every future owner, permanently.</p>
+      </div>
+    </figure>
+    <div class="callout" id="easement-note"></div>
+  </section>
+
+  <footer class="end">
+    <p>Descriptions are based on each program's own published standards and documents, checked in November 2026. Standards change: B Corp, the Climate Label, 1% for the Planet and Regenerative Organic all revised theirs in 2025–26. Each card lists its sources.</p>
+    <p>This guide describes what each commitment requires. It does not rate them or the businesses that hold them. For how businesses get on the map, see the methodology on the <a href="index.html">map</a>.</p>
+    <p>Something wrong or out of date? <a href="mailto:hello@polycultureresearch.com">hello@polycultureresearch.com</a></p>
+  </footer>
+</main>
+
+<script>
+const DATA = {"certs":{"B Corp":{"n":19,"farms":0,"examples":["Amy's Kitchen","Bonterra Organic Estates","Clover Sonoma","Equator Coffees","North Coast Brewing Company","Spottswoode Estate Vineyard & Winery"]},"Climate Label":{"n":1,"farms":0,"examples":["Bonterra Organic Estates"]},"CCOF Organic":{"n":13,"farms":0,"examples":["Bonterra Organic Estates","Frey Vineyards","Grgich Hills Estate","Neal Family Vineyards","Spottswoode Estate Vineyard & Winery","Benziger Family Winery"]},"Certified Organic":{"n":29,"farms":0,"examples":["Bonterra Organic Estates","Frey Vineyards","Grgich Hills Estate","Neal Family Vineyards","Spottswoode Estate Vineyard & Winery","Straus Family Creamery"]},"TRUE Zero Waste":{"n":3,"farms":0,"examples":["Bonterra Organic Estates","North Coast Brewing Company","Spottswoode Estate Vineyard & Winery"]},"1% for the Planet":{"n":51,"farms":3,"examples":["Coyuchi","Spottswoode Estate Vineyard & Winery","World Centric","A World On Purpose Media, Impact Consulting and Podcast","Alpine Rewards","Anarchist Wine Co."]},"Fair Trade":{"n":4,"farms":0,"examples":["Coyuchi","Equator Coffees","Traditional Medicinals","Thanksgiving Coffee Company"]},"GOTS":{"n":1,"farms":0,"examples":["Coyuchi"]},"California Green Business Network":{"n":252,"farms":0,"examples":["Equator Coffees","Spottswoode Estate Vineyard & Winery","Straus Family Creamery","Traditional Medicinals","Yerba Madre (Guayaki)","Alvarado Street Bakery"]},"Demeter Biodynamic":{"n":12,"farms":0,"examples":["Frey Vineyards","Neal Family Vineyards","Spottswoode Estate Vineyard & Winery","Benziger Family Winery","DaVero Farms & Winery","DeLoach Vineyards"]},"IWCA":{"n":3,"farms":0,"examples":["Jackson Family Wines","Silver Oak Cellars","Cakebread Cellars"]},"On-site Solar":{"n":6,"farms":0,"examples":["Jackson Family Wines","EO Products","Oliver's Market","Point Reyes Farmstead Cheese Co.","Biotic Ferments (Biotic Brands SPC)","Lagunitas Brewing Company"]},"Science Based Targets":{"n":2,"farms":0,"examples":["Keysight Technologies","Autodesk"]},"Regenerative Organic Certified":{"n":10,"farms":0,"examples":["Neal Family Vineyards","Bedrock Wine Co.","Donum Estate","Gundlach Bundschu","Medlock Ames","Ram's Gate Winery"]},"Non-GMO Project":{"n":3,"farms":0,"examples":["North Coast Brewing Company","EO Products","Petaluma Poultry"]},"LEED":{"n":4,"farms":0,"examples":["Silver Oak Cellars","World Centric","Cavallo Point","Frog's Leap Winery"]},"Living Building Challenge":{"n":1,"farms":0,"examples":["Silver Oak Cellars"]},"Carbon Farm Plan":{"n":2,"farms":0,"examples":["Straus Family Creamery","Stemple Creek Ranch"]},"Methane Digester":{"n":2,"farms":0,"examples":["Straus Family Creamery","Point Reyes Farmstead Cheese Co."]},"FairWild":{"n":1,"farms":0,"examples":["Traditional Medicinals"]},"Fair for Life":{"n":1,"farms":0,"examples":["Traditional Medicinals"]},"CCSW":{"n":3,"farms":0,"examples":["Benziger Family Winery","Ron Rubin Winery (River Road Family Vineyards)","Trefethen Family Vineyards"]},"Animal Welfare Approved":{"n":1,"farms":0,"examples":["Marin Sun Farms"]},"Anaerobic Digester":{"n":2,"farms":0,"examples":["Napa Recycling & Waste Services","Lagunitas Brewing Company"]},"Leopold Conservation Award":{"n":2,"farms":0,"examples":["Point Reyes Farmstead Cheese Co.","Stemple Creek Ranch"]},"Fibershed":{"n":2,"farms":0,"examples":["Stemple Creek Ranch","Mendocino Wool & Fiber"]},"Sun+Earth":{"n":1,"farms":0,"examples":["Sonoma Hills Farm"]},"USDA Organic":{"n":388,"farms":388,"examples":[]}},"mission":[{"name":"Traditional Medicinals","ownership":"Independent CA benefit corporation","city":"Rohnert Park","certifications":"Certified B Corp (2010, score 138.3 - highest in region); FairWild; Fair Trade; Fair for Life (2025); CA Green Business"},{"name":"World Centric","ownership":"Independent CA Benefit Corporation","city":"Rohnert Park","certifications":"Certified B Corp (2010, score 126.2 - highest in region); LEED-ND Platinum campus; donates 25% pre-tax profits; 1% for the Planet member (since 2014)"},{"name":"Yerba Madre (Guayaki)","ownership":"Independent VC/PE-backed","city":"Sebastopol","certifications":"Founding B Corp (2011, score 110.3); Social Purpose Corp; first ROC yerba mate; ROC Gold 2025; CA Green Business"},{"name":"Abacus Wealth Partners","ownership":"100% employee-owned","city":"Sebastopol","certifications":"Certified B Corp since founding (score 123.9)"},{"name":"Alvarado Street Bakery","ownership":"Worker-owned cooperative","city":"Petaluma","certifications":"CA Green Business certified; organic sprouted-grain baker"},{"name":"Environmental Science Associates","ownership":"Employee-owned","city":"Petaluma","certifications":"CA Green Business certified"},{"name":"Every Man Jack","ownership":"Independent Public Benefit Corporation","city":"Mill Valley","certifications":"Certified B Corp (2023, score 83.5); Leaping Bunny"},{"name":"Heath Ceramics","ownership":"Independent, CA Benefit Corporation","city":"Sausalito","certifications":"Certified B Corp (2023, recert 2026 score 88.3); CA Green Business; 91% landfill diversion; 100% renewable electricity"},{"name":"Hog Island Oyster Co.","ownership":"Independent CA Benefit Corporation","city":"Marshall","certifications":"Certified B Corp (2016); Food Alliance Certified"},{"name":"Oliver's Market","ownership":"100% employee-owned ESOP + Social Purpose Corp","city":"Santa Rosa","certifications":"First Sonoma County grocer Green Business Certified (2011); 60kW solar; CA Green Business (all 4 stores + offices)"},{"name":"Point Reyes Farmstead Cheese Co.","ownership":"Independent, 100% women-owned","city":"Point Reyes Station","certifications":"CA Leopold Conservation Award; MALT easement; methane digester; 217kW solar at Petaluma plant"},{"name":"Recology Sonoma Marin","ownership":"Employee-owned ESOP division","city":"Santa Rosa","certifications":"CA Green Business certified (2 sites); 95% of fleet fuel renewable/alternative in 2025"},{"name":"SolarCraft","ownership":"100% employee-owned","city":"Novato","certifications":"CA Green Business certified; NABCEP certified installers"},{"name":"Biotic Ferments (Biotic Brands SPC)","ownership":"Independent family-owned Social Purpose Corp","city":"Petaluma","certifications":"Certified B Corp (2020, score 95.4); 100% organic; solar-powered fermentory"},{"name":"Grounded Grassfed","ownership":"Independent, family-owned and operated (Byron and Alessa); operates on land owned by Sonoma Mountain Institute, a land-conservation organization","city":"Petaluma","certifications":""}],"employee_owned_flag":10,"total":730} || { certs: {}, mission: [], total: 0 };
+
+const AREAS = [
+  ['land', 'Land &amp; farming'],
+  ['animals', 'Animals'],
+  ['products', 'Products'],
+  ['workers', 'Workers'],
+  ['climate', 'Climate'],
+  ['ops', 'Operations &amp; buildings'],
+  ['gov', 'Governance'],
+  ['giving', 'Giving'],
+];
+const GROUPS = {
+  farm:    { label: 'Farms, food & forests', color: 'var(--g-farm)' },
+  company: { label: 'Whole company',         color: 'var(--g-company)' },
+  place:   { label: 'Places & buildings',    color: 'var(--g-place)' },
+  water:   { label: 'Watersheds & wine',     color: 'var(--g-water)' },
+};
+
+/* ── certifications ───────────────────────────────
+   keys: the cert_programs values on the map that this entry counts.
+   covers: AREAS keys where the standard sets requirements. */
+const MAIN = [
+  {
+    id: 'green-business', whoShort: 'Local government', group: 'place',
+    name: 'Certified Green Business', by: 'California Green Business Network',
+    keys: ['California Green Business Network'],
+    covers: ['ops'],
+    one: 'A local government program checks that a business location meets a set of energy, water, waste and pollution-prevention measures.',
+    who: 'County or city program staff, in person',
+    often: 'Renewed at least every 4 years (Napa County: every 3)',
+    cost: 'Free where a county runs a program; $5,000 where none exists',
+    since: 'Bay Area program began 1996',
+    req: [
+      'Complete a checklist of roughly 50 or more measures written for the business’s sector: waste, energy, water, pollution prevention, transportation.',
+      'Be in compliance with local environmental regulations.',
+      'Pass an on-site evaluation before certification and before each renewal.',
+      'An optional Innovator tier adds measures for workers and community.',
+    ],
+    know: 'It certifies one location, not a company or a product, so a chain is certified store by store. Sonoma, Marin and Napa counties run programs; Mendocino does not, which is why so few Mendocino businesses hold it.',
+    directory: 'https://search.greenbusinessca.org/',
+    sources: ['https://greenbusinessca.org/eligibility/', 'https://greenbusinessca.org/sustainability-framework/', 'https://greenbusinessca.org/wp-content/uploads/2026/03/2025-Impact-Report-3.2026.pdf', 'https://sonomacounty.gov/administrative-support-and-fiscal-services/county-executives-office/strategic-initiatives/energy-and-sustainability/green-business-certification'],
+  },
+  {
+    id: 'b-corp', whoShort: 'Independent auditor', group: 'company',
+    name: 'Certified B Corporation', by: 'B Lab',
+    keys: ['B Corp'],
+    covers: ['workers', 'climate', 'ops', 'gov'],
+    one: 'An independent auditor checks a whole company against minimum social and environmental requirements, and the company amends its legal documents to consider all its stakeholders.',
+    who: 'Independent auditors approved by B Lab (since 2026; B Lab’s own staff before)',
+    often: '5-year certificate, with checkpoints in years 0, 3 and 5',
+    cost: '$2,100 for companies under $5M revenue (2026), audit included',
+    since: '2006 · 10,000+ companies worldwide',
+    req: [
+      'Meet minimum requirements in all seven impact topics: governance, climate action, fair work, human rights, government affairs, environmental stewardship, and justice, equity, diversity and inclusion.',
+      'Write stakeholder consideration into the company’s governing documents. In California that usually means becoming a benefit corporation.',
+      'Small and mid-size companies publish a climate action plan aligned with 1.5°C. Large companies measure all their emissions with outside verification and set science-based targets.',
+      'By year 3, pay a collectively bargained wage, or calculate the gap to a living wage and adopt a plan to close it.',
+    ],
+    know: 'B Lab replaced its 80-point score with these topic requirements in 2025–26. Companies certified under the old system may still show a score until they recertify. Anyone can file a complaint against a B Corp, and B Lab can revoke certification.',
+    directory: 'https://www.bcorporation.net/en-us/find-a-b-corp/',
+    sources: ['https://kb.bimpactassessment.net/en/support/solutions/articles/43000753428-faqs-certifying-on-b-lab-s-new-standards', 'https://kb.bimpactassessment.net/en/support/solutions/articles/43000760407-foundation-requirements-impact-topic-summary', 'https://usca.bcorporation.net/the-climate-action-standards-simplified/', 'https://usca.bcorporation.net/new-b-corp-pricing', 'https://www.bcorporation.net/en-us/standards/complaints'],
+  },
+  {
+    id: 'organic', whoShort: 'Accredited certifier', group: 'farm',
+    name: 'USDA Organic', by: 'Standard: USDA National Organic Program · Certifiers: CCOF, Oregon Tilth and others',
+    keys: ['USDA Organic', 'Certified Organic', 'CCOF Organic'],
+    covers: ['land', 'animals', 'products'],
+    one: 'A federal standard for growing and handling food and fiber without most synthetic pesticides and fertilizers, genetic engineering, sewage sludge or irradiation.',
+    who: 'A USDA-accredited certifier, in person',
+    often: 'Inspected every year, plus unannounced inspections of at least 5% of farms',
+    cost: 'Set by each certifier; USDA reimburses 75%, up to $750 (2025–26)',
+    since: 'National standard since 2002',
+    req: [
+      'No prohibited substances applied to the land for three years before harvest.',
+      'A written Organic System Plan approved by the certifier, with records that match it.',
+      'Cattle and other ruminants graze at least 120 days a year and get at least 30% of their feed from pasture during grazing season. No antibiotics or growth hormones.',
+      '“Organic” on a label means at least 95% organic ingredients; “made with organic” means at least 70%.',
+    ],
+    know: '<b>CCOF, Oregon Tilth and Marin Organic Certified Agriculture are certifiers, not separate standards.</b> All of them certify to the same USDA rule. Marin County’s certifier stopped certifying livestock in November 2024. Farms selling under $5,000 a year can call their products organic without certification, but can’t use the USDA seal.',
+    directory: 'https://organic.ams.usda.gov/integrity/',
+    sources: ['https://www.law.cornell.edu/cfr/text/7/205.202', 'https://www.law.cornell.edu/cfr/text/7/205.237', 'https://www.law.cornell.edu/cfr/text/7/205.403', 'https://www.law.cornell.edu/cfr/text/7/205.101', 'https://www.ptreyeslight.com/?p=51176'],
+  },
+  {
+    id: 'roc', whoShort: 'Independent certifier', group: 'farm',
+    name: 'Regenerative Organic Certified', by: 'Regenerative Organic Alliance',
+    keys: ['Regenerative Organic Certified'],
+    covers: ['land', 'animals', 'workers', 'products'],
+    one: 'Builds on USDA Organic, adding requirements for soil health, animal welfare and fairness to farmers and farmworkers.',
+    who: 'An independent certifier approved by the Alliance (such as CCOF), in person',
+    often: 'Every year, plus unannounced inspections',
+    cost: 'Brands pay 0.2% of certified sales ($400 minimum); farms pay a grower fee plus certifier fees',
+    since: '2018 · 548 farms and ranches worldwide',
+    req: [
+      'Hold USDA Organic certification first.',
+      'Three tiers by how much of the operation is certified. Bronze starts at 10% and must reach 50% by year five; Silver starts at 50% and reaches 75%; Gold is 100%.',
+      'Soil lab tests at application and every three years after. Reduced tillage, cover crops and rotation. No hydroponics.',
+      'Workers’ freedom of association, and an assessment of the gap to a living wage with a plan to close it. Gold must show a living wage is paid.',
+    ],
+    know: 'At Bronze, only part of the farm may be certified. A 2026 revision proposal would drop Bronze’s 50%-by-year-five rule; it had not been adopted as of November 2026.',
+    directory: 'https://regenorganic.org/certified-farm-ranch-directory/',
+    sources: ['https://regenorganic.org/wp-content/uploads/2023/03/Regenerative-Organic-Certified-Framework.pdf', 'https://regenorganic.org/roc-framework-revision/', 'https://regenorganic.org/'],
+  },
+  {
+    id: 'demeter', whoShort: 'Standard-setter’s inspector', group: 'farm',
+    name: 'Demeter Certified Biodynamic', by: 'Demeter USA',
+    keys: ['Demeter Biodynamic'],
+    covers: ['land', 'animals', 'products'],
+    one: 'Certifies a whole farm managed as a largely self-sustaining system under biodynamic practices, and products made from its crops.',
+    who: 'Demeter USA’s own inspector, in person; a review committee decides',
+    often: 'Every year, during the growing season',
+    cost: '0.6% of the prior year’s certified sales ($200 minimum), plus inspection',
+    since: '1928 in Europe; US association 1985',
+    req: [
+      'Meet the USDA organic rules as a baseline, with tighter limits on fertility and inputs brought in from off the farm.',
+      'Set aside at least 10% of total acreage for biodiversity: hedgerows, wetlands, creekside habitat, insectary plantings.',
+      'Certify the whole farm, not a single field or block.',
+      'Use the nine biodynamic preparations (herbal, mineral and manure-based sprays and compost additions), rotate annual crops, and grow much of the livestock feed on the farm.',
+    ],
+    know: 'In the US, “Biodynamic” is a certification mark held by Demeter USA, so a farm or product can’t use the word commercially without certification. Organic certification is a separate certificate, from a different certifier.',
+    directory: 'https://biodynamicfood.org/',
+    sources: ['https://demeter-usa.org/demeter-biodynamic-certification/', 'https://demeter-usa.org/frequently-asked-questions/', 'http://demeter-usa.org/wp-content/uploads/2025/11/Demeter-At-A-Glance-1.pdf'],
+  },
+  {
+    id: 'one-percent', whoShort: 'Program staff (outside audit optional)', group: 'company',
+    name: '1% for the Planet', by: '1% for the Planet',
+    keys: ['1% for the Planet'],
+    covers: ['giving'],
+    one: 'Certifies that a business gave at least 1% of its annual revenue to approved environmental nonprofits.',
+    who: '1% for the Planet staff review revenue and donation records. BSI, an independent auditor, verifies members selling into the EU and those who opt in.',
+    often: 'Every year, after the fiscal year closes',
+    cost: 'The 1% itself; annual dues ($500–$30,000 by revenue) count toward it',
+    since: '2002 · 4,298 business members (2025)',
+    req: [
+      'Give at least 1% of net revenue (sales, not profit) directly to approved environmental nonprofits.',
+      'Gifts can be money, in-kind goods or services, or volunteer time.',
+      'Within 120 days of fiscal year-end, submit proof of revenue (a CPA letter, accounting report or tax return) and proof of the gifts.',
+      'Members whose certified giving falls below 95% of the target are deactivated.',
+    ],
+    know: 'It verifies giving, not how the business itself operates. A new verification standard took effect in September 2026.',
+    directory: 'https://directories.onepercentfortheplanet.org/?accountType=business',
+    sources: ['https://www.onepercentfortheplanet.org/membership', 'https://www.onepercentfortheplanet.org/membership-dues', 'https://www.onepercentfortheplanet.org/compliance', 'https://www.onepercentfortheplanet.org/frequently-asked-questions'],
+  },
+  {
+    id: 'fair-trade', whoShort: 'Independent certifier', group: 'farm',
+    name: 'Fair Trade Certified', by: 'Fair Trade USA',
+    keys: ['Fair Trade'],
+    covers: ['workers', 'land', 'products'],
+    one: 'Certifies that the farms, fisheries or factories behind a product met labor and environmental standards, and that buyers paid a premium into a community fund.',
+    who: 'An independent certification body (mainly SCS Global Services) audits producers',
+    often: 'Audited every year; certificate renewed about every 3 years',
+    cost: 'Producers pay audit fees; brands pay volume-based license fees (not published)',
+    since: '1998 · 1,500+ brand partners',
+    req: [
+      'Buyers pay a Fair Trade Premium on top of the price. An elected committee of workers or farmers decides how to spend it.',
+      'Minimum prices for some crops, such as coffee, cocoa, bananas and tea. The coffee floor rises from $1.40 to $2.00 a pound for contracts from February 2027.',
+      'No child or forced labor, grievance systems without retaliation, wage and safety rules.',
+      'Limits on agrochemicals and other environmental protections.',
+    ],
+    know: 'The audit happens where the product is made. A brand selling Fair Trade products is licensed, not certified as a whole company.',
+    directory: 'https://partner.fairtradecertified.org/',
+    sources: ['https://www.fairtradecertified.org/about-us/', 'https://www.fairtradecertified.org/get-certified/standards/price-and-premiums/', 'https://www.fairtradecertified.org/what-we-do/fair-trade-innovation/coffee/', 'https://www.scsglobalservices.com/services/fair-trade-certification'],
+  },
+  {
+    id: 'climate-label', whoShort: 'Program staff (outside verification over $100M)', group: 'company',
+    name: 'Climate Label', by: 'The Change Climate Project',
+    formerly: 'Formerly Climate Neutral Certified',
+    keys: ['Climate Neutral', 'Climate Label'],
+    covers: ['climate'],
+    one: 'Certifies that a company measured its full carbon footprint, planned how to cut it, and spent a set climate budget.',
+    who: 'The Change Climate Project’s certification team; companies over $100M revenue also submit an outside verification report',
+    often: 'Every year, for the previous year’s emissions',
+    cost: 'Support fee $0–$4,500 and license fee from $950, plus the climate budget',
+    since: '2019 · 300+ brands',
+    req: [
+      'Measure emissions from operations, purchased energy and most of the supply chain (Scopes 1 and 2, and the main Scope 3 categories).',
+      'Spend a climate budget of at least $15 per tonne of emissions in 2026, rising to $17 by 2028. It can go to projects in the supply chain, carbon credits or other climate work.',
+      'Companies over $100M revenue put at least 20% of that budget into their own supply chain (30% from 2027) and set targets of roughly 50% cuts by 2030.',
+      'Publish a public profile showing emissions and spending. Companies over $5M also publish a 12–24 month reduction plan.',
+    ],
+    know: 'The label used to claim carbon neutrality. The current one does not; it certifies measurement and spending. Older packaging may still carry the Climate Neutral Certified mark.',
+    directory: 'https://explore.changeclimate.org/',
+    sources: ['https://changeclimate.org/how-it-works', 'https://changeclimate.org/blog/announcing-the-climate-label', 'https://www.changeclimate.org/pricing', 'https://intercom.help/the-bee/en/articles/10722722-certification-standard-change-log'],
+  },
+];
+
+const MORE = [
+  { id: 'real-organic', whoShort: 'Standard-setter’s inspector', group: 'farm', name: 'Real Organic Project', by: 'Real Organic Project', keys: ['Real Organic Project'], covers: ['land', 'animals', 'workers'],
+    one: 'A farmer-run add-on to USDA Organic: crops grown in soil, animals on pasture, no hydroponics or feedlots anywhere on the farm.',
+    who: 'Real Organic Project inspectors', often: 'Re-inspected every 5 years (organic inspections continue yearly)', cost: 'Free to farms',
+    directory: 'https://realorganicproject.org/directory/', sources: ['https://realorganicproject.org/standards/', 'https://realorganicproject.org/apply-2026/'] },
+  { id: 'agw-regen', whoShort: 'Standard-setter’s auditor', group: 'farm', name: 'Certified Regenerative by AGW', by: 'A Greener World', keys: ['Certified Regenerative by AGW'], covers: ['land', 'animals', 'workers'],
+    one: 'A whole farm follows a five-year regenerative plan for soil, water, biodiversity, animals and labor, updated with measured results each year. Organic not required.',
+    who: 'A Greener World’s auditors and expert panel', often: 'Plan resubmitted yearly, before audit', cost: '$450 application, $800 audit',
+    directory: 'https://agreenerworld.org/directory/', sources: ['https://agreenerworld.org/certifications/certified-regenerative/', 'https://agreenerworld.org/wp-content/uploads/2025/12/ST146v1-Certified-Regenerative-by-AGW-2025-Standards-101525.pdf'] },
+  { id: 'land-to-market', whoShort: 'Savory-affiliated monitors', group: 'farm', name: 'Land to Market Verified', by: 'Savory Institute (Ecological Outcome Verification)', keys: ['Land to Market', 'Ecological Outcome Verification'], covers: ['land', 'products'],
+    one: 'Measures the land itself (soil cover, water infiltration, biodiversity, soil carbon) and verifies grazing land only if it is improving. It doesn’t prescribe practices.',
+    who: 'Trained monitors from regional Savory hubs', often: 'Monitored yearly; deeper measurement every 5 years', cost: 'Not published',
+    directory: 'https://www.landtomarket.com/members', sources: ['https://savory-institute.gitbook.io/eov-manual-public/ecological-outcome-verification-eov/eov-monitoring-summary', 'https://savory.global/land-to-market/'] },
+  { id: 'awa', whoShort: 'Standard-setter’s auditor', group: 'farm', name: 'Animal Welfare Approved', by: 'A Greener World', keys: ['Animal Welfare Approved'], covers: ['animals', 'land'],
+    one: 'Animals live outdoors on pasture or range their whole lives, with no cages or crates, and transport and slaughter are audited too.',
+    who: 'A Greener World’s auditors (ISO 17065 accredited)', often: 'Every year', cost: 'Audit fees about $180–$240 by acreage',
+    directory: 'https://agreenerworld.org/directory/', sources: ['https://agreenerworld.org/certifications/animal-welfare-approved/standards/'] },
+  { id: 'humane', whoShort: 'Standard-setter’s inspector', group: 'farm', name: 'Certified Humane', by: 'Humane Farm Animal Care', keys: ['Certified Humane'], covers: ['animals'],
+    one: 'Animals are never kept in cages, crates or tie stalls and can behave naturally. Outdoor access is required only with the added “Free Range” or “Pasture Raised” claims.',
+    who: 'HFAC’s inspectors (animal scientists and veterinarians)', often: 'Every year', cost: '$700 a day for farm audits, plus per-unit fees',
+    directory: 'https://certifiedhumane.org/whos-certified/', sources: ['https://certifiedhumane.org/overview/', 'https://certifiedhumane.org/wp-content/uploads/Fee-Schedule-2026-1.pdf'] },
+  { id: 'fsc', whoShort: 'Independent certifier', group: 'farm', name: 'FSC', by: 'Forest Stewardship Council', keys: ['FSC'], covers: ['land', 'products'],
+    one: 'Certifies responsibly managed forests, and tracks the wood and paper from them through every company that handles it to the labeled product.',
+    who: 'Independent certification bodies', often: 'Audited yearly; 5-year certificate', cost: 'Quoted by the certifier',
+    directory: 'https://info.fsc.org/', sources: ['https://us.fsc.org/certification/how-to-become-certified'] },
+  { id: 'fish-friendly', whoShort: 'Government agencies', group: 'water', name: 'Fish Friendly Farming', by: 'California Land Stewardship Institute', keys: ['Fish Friendly Farming'], covers: ['land'],
+    one: 'A farm writes a conservation plan for its creeks, erosion and fish habitat, and public agencies review it and inspect the site. Started in Sonoma County in 1999.',
+    who: 'Public agencies: NOAA Fisheries, the Regional Water Board, NRCS or the county agricultural commissioner', often: 'Recertified every 5 years', cost: 'Not published',
+    directory: 'https://www.fishfriendlyfarming.org/watersheds-farms', sources: ['https://www.fishfriendlyfarming.org/get-involved/certification', 'https://www.fishfriendlyfarming.org/about/what-clsi'] },
+  { id: 'salmon-safe', whoShort: 'Independent assessor', group: 'water', name: 'Salmon-Safe', by: 'Salmon-Safe', keys: ['Salmon-Safe'], covers: ['land', 'ops'],
+    one: 'Certifies farms, vineyards and developed sites managed to protect water quality and salmon habitat. Mostly active in Oregon, Washington and British Columbia.',
+    who: 'Independent assessors', often: '3-year certificate, checked yearly', cost: 'Varies by region',
+    directory: 'https://salmonsafe.org/buy-salmon-safe/', sources: ['https://salmonsafe.org/about/', 'https://salmonsafe.org/certification/vineyards/'] },
+  { id: 'ccsw', whoShort: 'Independent auditor', group: 'water', name: 'Certified California Sustainable Winegrowing', by: 'California Sustainable Winegrowing Alliance', keys: ['CCSW'], covers: ['land', 'ops', 'climate'],
+    one: 'Vineyards and wineries meet prerequisites from a statewide code of sustainable practices and track water, energy and greenhouse gases. Synthetic inputs are allowed within limits.',
+    who: 'Accredited third-party auditors', often: 'Audit schedule reported differently by sources; check with the Alliance', cost: 'Not published',
+    directory: 'https://californiasustainablewine.com/find', sources: ['https://www.californiasustainablewinegrowing.org/', 'https://californiasustainablewine.com/', 'https://wineinstitute.org/our-work/responsibility/sustainability/certified/'] },
+  { id: 'napa-green', whoShort: 'Staff assessment, outside audit', group: 'water', name: 'Napa Green', by: 'Napa Green', keys: ['Napa Green'], covers: ['land', 'ops', 'climate', 'workers'],
+    one: 'Napa vineyards follow a carbon farm plan and regenerative practices, and are phasing out synthetic herbicides by 2027. Wineries are assessed on energy, water, waste, climate and social equity.',
+    who: 'Napa Green staff assess; trained third-party auditors verify', often: 'Every 3 years', cost: '$500–$5,000 a year by size, plus assessment',
+    directory: 'https://napagreen.org/participating-members/', sources: ['https://napagreen.org/vineyard-certification/', 'https://napagreen.org/winery-certification/'] },
+  { id: 'sbti', whoShort: 'SBTi Services (outside bodies from 2027)', group: 'company', name: 'Science Based Targets', by: 'Science Based Targets initiative', keys: ['Science Based Targets'], covers: ['climate'],
+    one: 'Validates that a company’s emissions-reduction targets match what climate science says is needed to limit warming. It checks the targets, not whether they are met.',
+    who: 'SBTi Services; outside validation bodies under the 2027 standard', often: 'Validated once; end-of-cycle checks added in 2027', cost: 'Roughly $1,000 for small companies',
+    directory: 'https://sciencebasedtargets.org/target-dashboard', sources: ['https://sciencebasedtargets.org/net-zero', 'https://files.sciencebasedtargets.org/production/files/Corporate-Net-Zero-Standard-V2-Main-Changes-Document.pdf'] },
+  { id: 'leed', whoShort: 'GBCI document review', group: 'place', name: 'LEED', by: 'U.S. Green Building Council', keys: ['LEED'], covers: ['ops'],
+    one: 'A points-based rating of a building’s design, construction or operation for energy, water, materials and indoor health. Levels run from Certified to Platinum.',
+    who: 'GBCI reviews the documentation', often: 'Once for new buildings; operations ratings are renewed', cost: 'By size and rating system',
+    directory: 'https://www.usgbc.org/projects', sources: ['https://www.usgbc.org/leed'] },
+  { id: 'true', whoShort: 'GBCI document review', group: 'place', name: 'TRUE (zero waste)', by: 'Green Business Certification Inc.', keys: ['TRUE Zero Waste'], covers: ['ops'],
+    one: 'A facility keeps at least 90% of its solid waste out of landfills and incinerators, averaged over 12 months.',
+    who: 'GBCI reviews the data', often: '12 months of data submitted each year', cost: 'By project size',
+    directory: 'https://true.gbci.org/', sources: ['https://true.gbci.org/'] },
+  { id: 'lbc', whoShort: 'Third-party auditor', group: 'place', name: 'Living Building Challenge', by: 'International Living Future Institute', keys: ['Living Building Challenge'], covers: ['ops'],
+    one: 'A building must prove its performance (such as producing more energy and water than it uses) over 12 months of actual occupancy.',
+    who: 'Third-party auditors appointed by the Institute', often: 'Once, after the 12-month performance period', cost: 'Not published',
+    directory: 'https://living-future.org/lbc/', sources: ['https://living-future.org/lbc/'] },
+];
+
+const PAIRS = [
+  { t: 'B Corp vs. benefit corporation',
+    a: ['Certified B Corp', 'A certification. An auditor checks the whole company, and it can be revoked.'],
+    b: ['Benefit corporation', 'A legal form chosen when incorporating. No outside audit; the company publishes its own annual report.'],
+    p: 'Many B Corps are benefit corporations, because B Lab asks for a legal change. Plenty of benefit corporations are not B Corps.', link: '#benefit-corp' },
+  { t: 'An organic standard vs. an organic certifier',
+    a: ['USDA Organic', 'The one federal standard. The rule is the same whoever does the certifying.'],
+    b: ['CCOF, Oregon Tilth, MOCA', 'Certifiers accredited by USDA to inspect against that standard. They differ in fees and service, not rules.'],
+    p: 'A label naming CCOF means CCOF did the inspection, not that a different standard applies.', link: '#organic' },
+  { t: 'Four meanings of “regenerative”',
+    a: ['Regenerative Organic Certified · Certified Regenerative by AGW', 'Practice standards. ROC requires USDA Organic; AGW’s does not.'],
+    b: ['Land to Market · an unverified claim', 'Land to Market measures outcomes on the land and prescribes no practices. “Regenerative” on its own has no legal definition.'],
+    p: 'Ask which certification, if any, is behind the word.', link: '#roc' },
+  { t: 'Climate Neutral Certified → Climate Label',
+    a: ['Climate Neutral Certified (2019–2024)', 'Claimed the company’s footprint was offset to net zero.'],
+    b: ['Climate Label (2025–)', 'Certifies measurement, a reduction plan and a set climate budget. Makes no neutrality claim.'],
+    p: 'Same organization and the same companies, under a different claim. Old packaging may still carry the old mark.', link: '#climate-label' },
+  { t: 'Three fair-trade systems',
+    a: ['Fair Trade USA', 'The “Fair Trade Certified” label. Certifies farms, factories and fisheries, including large estates.'],
+    b: ['Fairtrade International · Fair for Life', 'Fairtrade International is a separate system with its own mark (Fair Trade USA left it in 2011). Fair for Life, run by Ecocert, certifies the brand and its whole supply chain.'],
+    p: '“Fair trade” with no certifier named is an unregulated claim.', link: '#fair-trade' },
+  { t: 'Certified Humane vs. Animal Welfare Approved',
+    a: ['Certified Humane', 'No cages, crates or tie stalls. Outdoor access only with the “Free Range” or “Pasture Raised” add-on.'],
+    b: ['Animal Welfare Approved', 'Pasture or range access for the animal’s whole life is the baseline.'],
+    p: 'Both are audited every year. The difference is whether outdoor access is part of the base standard.', link: '#humane' },
+];
+
+/* ── ownership & land structures ────────────────── */
+/* match: tested against each mission-locked record's ownership + certifications text. */
+const STRUCTURES = [
+  {
+    id: 'esop', kind: 'Employees own it',
+    name: 'Employee stock ownership plan (ESOP)', basis: 'Federal law: a retirement plan under the tax code and ERISA',
+    match: /ESOP|^100% employee-owned|^Employee-owned/i, label: 'employee-owned',
+    one: 'A trust buys and holds company stock on behalf of the employees, who build up shares in retirement accounts at no cost to themselves.',
+    control: 'A trustee votes the shares. Employees vote directly only on major events such as a sale, merger or dissolution.',
+    locks: 'Shares sit in a trust for employees, so outside buyers can’t buy up individual stakes.',
+    enforce: 'Plan participants and the U.S. Department of Labor, over the plan’s financial interests',
+    undo: 'Yes. The trustee can accept a sale if it serves participants financially, and the plan can be ended.',
+    not: 'Any social or environmental mission. The trustee’s legal duty is to employees’ retirement benefits. Each plan files a public Form 5500 with the Department of Labor.',
+    sources: ['https://www.irs.gov/retirement-plans/employee-stock-ownership-plans-esops', 'https://www.law.cornell.edu/uscode/text/26/409', 'https://www.law.cornell.edu/uscode/text/29/1104', 'https://www.nceo.org/employee-ownership-faq/who-decides-whether-to-sell-when-an-esop-company-has-an-offer', 'https://www.oliversmarket.com/mission-esop/'],
+  },
+  {
+    id: 'coop', kind: 'Employees own it',
+    name: 'Cooperative', basis: 'California Consumer Cooperative Corporation Law, including the Worker Cooperative Act (2015)',
+    match: /cooperative|co-op/i,
+    one: 'Owned and governed by its members, one member, one vote. In a worker co-op the members are the workers; in a consumer co-op they are the customers.',
+    control: 'The members, who elect the board one person, one vote',
+    locks: 'Votes go by person, not by share, so outside investors can’t outvote the members.',
+    enforce: 'Members, under the co-op’s articles and bylaws',
+    undo: 'Yes, by member vote: the members would have to agree to sell, convert or dissolve.',
+    not: 'Any environmental or labor practice beyond member control. Articles are filed with the Secretary of State; financial reports are generally private.',
+    sources: ['https://www.leginfo.ca.gov/pub/15-16/bill/asm/ab_0801-0850/ab_816_bill_20150721_enrolled.htm', 'https://codes.findlaw.com/ca/corporations-code/corp-sect-12253-5/', 'https://www.alvaradostreetbakery.com/pages/100-employee-owned-co-op'],
+  },
+  {
+    id: 'benefit-corp', kind: 'A charter binds the owners',
+    name: 'Benefit corporation', basis: 'California Corporations Code §14600 and following (other states have similar laws)',
+    match: /benefit corp/i,
+    one: 'A for-profit corporation whose charter commits it to a “general public benefit,” with a public report on it every year.',
+    control: 'Shareholders and the board. Directors must consider the effects of decisions on workers, customers, community and the environment, not only shareholders.',
+    locks: 'Dropping benefit status takes a two-thirds vote of every class of shares.',
+    enforce: 'Only the company, its shareholders and directors, or others the charter names, in a “benefit enforcement proceeding”',
+    undo: 'Yes, with the two-thirds vote. Hard when ownership is spread out, easy when a few people hold most shares.',
+    not: 'Results. The company and its directors can’t be sued for damages for falling short. The annual benefit report must use an outside standard, but the company picks the standard and the report needn’t be audited. It must be posted on the company’s website.',
+    sources: ['https://codes.findlaw.com/ca/corporations-code/corp-sect-14601/', 'https://codes.findlaw.com/ca/corporations-code/corp-sect-14620/', 'https://codes.findlaw.com/ca/corporations-code/corp-sect-14623/', 'https://codes.findlaw.com/ca/corporations-code/corp-sect-14630/'],
+  },
+  {
+    id: 'spc', kind: 'A charter binds the owners',
+    name: 'Social purpose corporation', basis: 'California Corporations Code §2500 and following',
+    match: /social purpose/i,
+    one: 'A California for-profit corporation whose articles name one or more specific social or environmental purposes the directors pursue alongside profit.',
+    control: 'Shareholders and the board. Directors are legally protected when they give weight to the stated purposes.',
+    locks: 'Converting to an ordinary corporation takes a two-thirds vote of every class of shares.',
+    enforce: 'Shareholders',
+    undo: 'Yes, with the two-thirds vote, and dissenting shareholders can be bought out.',
+    not: 'Results, or a broad mission: the purpose is as narrow or broad as the founders write it. The company must publish an annual report on its purpose, covering goals, actions, results and spending.',
+    sources: ['https://codes.findlaw.com/ca/corporations-code/corp-sect-2602/', 'https://codes.findlaw.com/ca/corporations-code/corp-sect-2700/', 'https://codes.findlaw.com/ca/corporations-code/corp-sect-3500/', 'https://www.oliversmarket.com/mission-esop/'],
+  },
+  {
+    id: 'nonprofit-owned', kind: 'A nonprofit or trust owns it',
+    name: 'Nonprofit ownership', basis: 'Federal tax law for charities and foundations; state oversight of charitable assets',
+    match: null, noneNote: 'None confirmed on the map yet. A well-known example is Newman’s Own, owned by the Newman’s Own Foundation.',
+    one: 'A charity or foundation owns the company, so profits go to the charitable purpose rather than to private owners.',
+    control: 'The nonprofit’s board, as owner',
+    locks: 'No private owner can take the profits. If the business is sold, the proceeds stay charitable.',
+    enforce: 'The state Attorney General and the IRS',
+    undo: 'The nonprofit can sell the business, but the money stays dedicated to charity.',
+    not: 'That the business itself runs sustainably: the charity’s purpose can be unrelated to how the business operates. The nonprofit’s Form 990 is public.',
+    sources: ['https://www.law.cornell.edu/uscode/text/26/4943', 'https://newmansown.org/faq/'],
+  },
+  {
+    id: 'steward', kind: 'A nonprofit or trust owns it',
+    name: 'Steward ownership (purpose trust)', basis: 'Trust law; Delaware allows perpetual purpose trusts, California limits them to 21 years',
+    match: null, noneNote: 'None confirmed on the map yet. The best-known example is Patagonia, owned since 2022 by a purpose trust (voting shares) and a nonprofit (the rest).',
+    one: 'Voting control goes to a trust bound to a purpose, and profits go to that purpose rather than to individual owners.',
+    control: 'The trustees, guided by the trust document',
+    locks: 'Control and profit are separated, so no one can sell the company for personal gain.',
+    enforce: 'An enforcer named in the trust, or one a court appoints. The public has no standing.',
+    undo: 'Designed to be hard: only as the trust document allows, or by court action.',
+    not: 'Any particular practice; that depends on the trust document and the trustees. Trust documents are private.',
+    sources: ['https://delcode.delaware.gov/title12/c035/sc04/index.html', 'https://codes.findlaw.com/ca/probate-code/prob-sect-15211/', 'https://www.patagonia.com/ownership/'],
+  },
+  {
+    id: 'conservation-easement', kind: 'The land is protected',
+    name: 'Agricultural conservation easement', basis: 'California Civil Code §815 and following',
+    match: /easement/i,
+    one: 'The family keeps owning and farming the land. A land trust or public agency permanently holds the right to subdivide or develop it, and retires that right.',
+    control: 'The landowner runs the land; the easement holder approves uses the easement restricts.',
+    locks: 'California law makes the easement perpetual. It is recorded on the deed and binds every future owner.',
+    enforce: 'The easement holder, in court, including the cost of restoring damage',
+    undo: 'Very rarely. It generally takes a court, eminent domain, or the holder’s agreement under strict rules.',
+    not: 'How the land is farmed: organic or regenerative practice isn’t required unless the easement says so. It also doesn’t guarantee the family stays; the land can be sold, with the easement attached. The deed is public at the county recorder.',
+    sources: ['https://codes.findlaw.com/ca/civil-code/civ-sect-815-2/', 'https://codes.findlaw.com/ca/civil-code/civ-sect-815-5/', 'https://codes.findlaw.com/ca/civil-code/civ-sect-815-7/', 'https://malt.org/conservation-easements/', 'https://malt.org/conservation-easement-monitoring/', 'https://malt.org/farmland-protection/'],
+  },
+  {
+    id: 'conservation-land', kind: 'The land is protected',
+    name: 'Conservation land, independently farmed', basis: 'Ordinary property and lease law',
+    match: /conservation organization|Sonoma Mountain Institute/i,
+    one: 'A land trust or conservation nonprofit owns the land outright and leases it to an independent rancher or farmer, often with a grazing or management plan.',
+    control: 'The conservation owner, as landlord; the operator runs the day-to-day within the lease.',
+    locks: 'Development is off the table while the conservation owner holds the land, and the lease can set ecological requirements.',
+    enforce: 'Landlord and tenant, by contract; the Attorney General oversees charitable assets.',
+    undo: 'More easily than an easement: the owner can sell or end the lease, unless a recorded restriction applies.',
+    not: 'Long tenure for the farmer, since leases are often short, or permanence without a recorded easement. Example: Sonoma Land Trust leases its Sears Point Ranch Preserve to multi-generation ranchers under a grazing plan.',
+    sources: ['https://sonomalandtrust.org/?p=3148', 'https://www.sonomamountaininstitute.org/about', 'https://www.groundedgrassfed.com/about-us'],
+  },
+];
+const CONTROL = [
+  { who: 'Employees or members', lock: 'Ownership and votes stay with the people who work there, or shop there.', items: ['esop', 'coop'] },
+  { who: 'Shareholders, under a charter', lock: 'A purpose written into the articles that directors must or may weigh.', items: ['benefit-corp', 'spc'] },
+  { who: 'A nonprofit or a trust', lock: 'Profits go to a purpose instead of to private owners.', items: ['nonprofit-owned', 'steward'] },
+  { who: 'The land itself', lock: 'A deed restriction, or a conservation owner, limits what the land can become.', items: ['conservation-easement', 'conservation-land'] },
+];
+let EASEMENT_NOTE = '<b>In the North Bay:</b> Marin Agricultural Land Trust, founded in 1980, holds 99 agricultural conservation easements covering 59,028 acres (as of November 2026) and visits each one every year. In Sonoma County, Ag + Open Space, a public agency funded by a quarter-cent sales tax through 2031, has protected more than 127,000 acres, and Sonoma Land Trust nearly 63,000. An easement locks in how land may be used, not how it is farmed.';
+
+/* ── rendering ────────────────────────────────────── */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+
+function onMap(keys) {
+  let n = 0, farms = 0; const ex = [];
+  for (const k of keys) {
+    const e = DATA.certs[k]; if (!e) continue;
+    n += e.n; farms += e.farms;
+    for (const x of e.examples) if (!ex.includes(x)) ex.push(x);
+  }
+  return { n, farms, ex: ex.slice(0, 4), present: keys.filter(k => DATA.certs[k]) };
+}
+function mapLink(keys) {
+  return 'index.html#' + keys.map(k => 'cert=' + encodeURIComponent(k)).join('&');
+}
+function onMapHtml(c) {
+  const m = onMap(c.keys);
+  if (!m.n) return `<span class="ex">Not yet recorded on the map.</span>`;
+  const farms = m.farms ? ` (${m.farms.toLocaleString()} of them certified farms)` : '';
+  const ex = m.ex.length ? `<br><span class="ex">Including ${m.ex.map(esc).join(', ')}${m.n > m.ex.length ? ' and others' : ''}.</span>` : '';
+  return `<span class="n">${m.n.toLocaleString()}</span> on the map${farms}.${ex}`;
+}
+function srcHtml(list) {
+  if (!list || !list.length) return '';
+  return `<details class="src"><summary>Sources</summary><ul>${list.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}${esc(new URL(u).pathname.length > 1 ? new URL(u).pathname.replace(/\/$/, '') : '')}</a></li>`).join('')}</ul></details>`;
+}
+
+function renderMatrix() {
+  const head = `<thead><tr><th></th>${AREAS.map(a => `<th>${a[1]}</th>`).join('')}<th style="text-align:left;padding-left:12px">Who checks</th></tr></thead>`;
+  const all = [...MAIN.map(c => ({ ...c, main: true })), ...MORE];
+  let body = '';
+  for (const g of Object.keys(GROUPS)) {
+    const rows = all.filter(c => c.group === g);
+    if (!rows.length) continue;
+    body += `<tr class="grp"><td colspan="${AREAS.length + 2}">${esc(GROUPS[g].label)}</td></tr>`;
+    for (const c of rows) {
+      const col = GROUPS[g].color;
+      const cells = AREAS.map(([k, l]) => c.covers.includes(k)
+        ? `<td><span class="dot" style="background:${col}" title="${l.replace('&amp;', '&')}"></span></td>`
+        : `<td><span class="dot off"></span></td>`).join('');
+      const tags = AREAS.filter(([k]) => c.covers.includes(k)).map(([, l]) => `<span>${l}</span>`).join('');
+      body += `<tr><th><a href="#${c.id}"><span class="swatch" style="background:${col}"></span>${esc(c.name)}</a><div class="tags">${tags}<span class="w">· ${esc(c.whoShort)}</span></div></th>${cells}<td class="who">${esc(c.whoShort)}</td></tr>`;
+    }
+  }
+  document.getElementById('matrix').innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function cardHtml(c) {
+  const g = GROUPS[c.group];
+  return `<article class="card" id="${c.id}" style="--g:${g.color}">
+    <p class="grp-label">${esc(g.label)}</p>
+    <h4>${esc(c.name)}</h4>
+    <p class="by">${esc(c.by)}</p>
+    ${c.formerly ? `<span class="formerly">${esc(c.formerly)}</span>` : ''}
+    <p class="one">${esc(c.one)}</p>
+    <div class="facts">
+      <div><span class="k">Who checks</span>${esc(c.who)}</div>
+      <div><span class="k">How often</span>${esc(c.often)}</div>
+      <div><span class="k">Cost to the business</span>${esc(c.cost)}</div>
+      <div><span class="k">Started</span>${esc(c.since)}</div>
+    </div>
+    <p class="req-h">What it requires</p>
+    <ul>${c.req.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+    <p class="know">${c.know}</p>
+    <div class="onmap">${onMapHtml(c)}
+      <div class="links">${onMap(c.keys).n ? `<a href="${mapLink(onMap(c.keys).present)}">See them on the map &rarr;</a>` : ''}<a href="${esc(c.directory)}" target="_blank" rel="noopener">Official directory &#8599;</a></div>
+      ${srcHtml(c.sources)}
+    </div>
+  </article>`;
+}
+function miniHtml(c) {
+  const g = GROUPS[c.group];
+  const m = onMap(c.keys);
+  return `<article class="mini" id="${c.id}" style="--g:${g.color}">
+    <h4>${esc(c.name)}</h4>
+    <p class="by">${esc(c.by)}</p>
+    <p>${esc(c.one)}</p>
+    <p class="meta"><b>Who checks:</b> ${esc(c.who)}<br><b>How often:</b> ${esc(c.often)}<br><b>Cost:</b> ${esc(c.cost)}</p>
+    <div class="foot">
+      ${m.n ? `<a href="${mapLink(m.present)}">${m.n} on the map &rarr;</a>` : `<span class="cnt">Not yet on the map</span>`}
+      <a href="${esc(c.directory)}" target="_blank" rel="noopener">Directory &#8599;</a>
+    </div>
+    ${srcHtml(c.sources)}
+  </article>`;
+}
+function pairHtml(p) {
+  return `<div class="pair"><h4>${esc(p.t)}</h4>
+    <div class="vs"><div class="side"><b>${esc(p.a[0])}</b>${esc(p.a[1])}</div><span class="ne" aria-hidden="true">≠</span><div class="side"><b>${esc(p.b[0])}</b>${esc(p.b[1])}</div></div>
+    <p>${esc(p.p)} <a href="${p.link}">More &darr;</a></p></div>`;
+}
+
+function structureHtml(s) {
+  const mission = DATA.mission.filter(m => s.match && (s.match.test(m.ownership) || s.match.test(m.certifications || '')));
+  const names = mission.map(m => m.name);
+  const onmap = names.length
+    ? `<span class="n">${names.length}</span> ${s.label ? esc(s.label) + ' ' : ''}on the map: <span class="ex">${names.map(esc).join(', ')}.</span>`
+    : `<span class="ex">${s.noneNote ? esc(s.noneNote) : 'None recorded on the map yet.'}</span>`;
+  return `<article class="card" id="${s.id}" style="--g:var(--g-own)">
+    <p class="grp-label">${esc(s.kind)}</p>
+    <h4>${esc(s.name)}</h4>
+    <p class="by">${esc(s.basis)}</p>
+    <p class="one">${esc(s.one)}</p>
+    <div class="facts">
+      <div><span class="k">Who holds control</span>${esc(s.control)}</div>
+      <div><span class="k">What keeps it in place</span>${esc(s.locks)}</div>
+      <div><span class="k">Who can enforce it</span>${esc(s.enforce)}</div>
+      <div><span class="k">Can it be undone?</span>${esc(s.undo)}</div>
+    </div>
+    <p class="know"><b>What it doesn’t guarantee:</b> ${esc(s.not)}</p>
+    <div class="onmap">${onmap}
+      ${names.length ? `<div class="links"><a href="index.html#mission">See mission-locked businesses on the map &rarr;</a></div>` : ''}
+      ${srcHtml(s.sources)}
+    </div>
+  </article>`;
+}
+function controlHtml() {
+  return CONTROL.map(c => `<div class="ctl"><p class="who">${esc(c.who)}</p><p class="lock">${esc(c.lock)}</p>${c.items.map(id => {
+    const s = STRUCTURES.find(x => x.id === id); return s ? `<a href="#${id}">${esc(s.name)} &rarr;</a>` : '';
+  }).join('')}</div>`).join('');
+}
+
+renderMatrix();
+document.getElementById('cards-main').innerHTML = MAIN.map(cardHtml).join('');
+document.getElementById('cards-more').innerHTML = MORE.map(miniHtml).join('');
+document.getElementById('pairs').innerHTML = PAIRS.map(pairHtml).join('');
+document.getElementById('control').innerHTML = controlHtml();
+document.getElementById('cards-own').innerHTML = STRUCTURES.map(structureHtml).join('');
+document.getElementById('easement-note').innerHTML = EASEMENT_NOTE;
+</script>
+</body>
+</html>

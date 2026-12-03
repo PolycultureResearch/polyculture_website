@@ -1011,3 +1011,122 @@ blockquote {
     text-align: center;
   }
 }
+
+// ===========================================
+// Sustainable North Bay (hub page + series articles)
+// ===========================================
+
+// The nav has six items; keep labels and the logo on one line each,
+// and tighten spacing between the mobile breakpoint and full width.
+.nav__link,
+.nav__logo {
+  white-space: nowrap;
+}
+
+@media (min-width: #{$tablet + 1px}) and (max-width: 960px) {
+  .nav__menu { gap: 1rem; }
+  .nav__link { font-size: 0.85rem; }
+  .nav__logo { font-size: 1.15rem; }
+}
+
+.northbay {
+  &__intro {
+    padding-bottom: 1rem;
+  }
+
+  &__map,
+  &__series {
+    max-width: 960px;
+    margin: 0 auto 3.5rem;
+
+    > h2 { margin-top: 0; }
+    > p { max-width: 720px; color: rgba($dark, 0.72); }
+  }
+}
+
+// Live map preview. The iframe ignores the pointer so the page scrolls
+// normally; the surrounding link opens the full-screen map.
+.map-preview {
+  position: relative;
+  display: block;
+  height: 520px;
+  margin-top: 1.5rem;
+  border: 1px solid $light-gray;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $white;
+
+  @media (max-width: $tablet) {
+    height: 380px;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+  }
+
+  &__cta {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    box-shadow: 0 8px 24px rgba($slate, 0.3);
+  }
+
+  &:hover .map-preview__cta,
+  &:focus-visible .map-preview__cta {
+    background: darken($primary, 8%);
+  }
+}
+
+// Series cards without a photo use the full width.
+.post-card--no-image {
+  grid-template-columns: 1fr;
+}
+
+.post-card__tags span {
+  font-family: $font-heading;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $primary;
+}
+
+// "About this piece" box at the foot of a series article.
+.series-note {
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  background: $white;
+  border: 1px solid $light-gray;
+  border-left: 3px solid $secondary;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba($dark, 0.8);
+
+  p:last-child { margin-bottom: 0; }
+}
+
+.series-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 0.95rem;
+
+  &__next {
+    margin-left: auto;
+    text-align: right;
+  }
+}
+
+.series-back {
+  margin-top: 2rem;
+  font-family: $font-heading;
+  font-weight: 600;
+}

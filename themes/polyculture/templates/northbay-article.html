@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{# One article in the Sustainable North Bay series.
+   Front matter [extra] fields, all optional:
+   - company, interviewee, location   shown in the "About" box
+   - company_url                      the company's website
+   - porches_url                      link to the version that ran on Porches
+   - disclosure                       extra disclosure line (e.g. a client relationship)
+   - image, image_alt                 lead photo, also used for social sharing
+#}
+
+{% block head %}
+<link rel="alternate" type="application/atom+xml" title="Sustainable North Bay" href="{{ get_url(path='sustainable-northbay/atom.xml') }}">
+{% endblock %}
+
+{% block content %}
+{% set hub = get_section(path="sustainable-northbay/_index.md") %}
+<article class="post">
+  <header class="post__header">
+    <div class="container">
+      <div class="post__tags">
+        <a href="{{ hub.permalink }}">{{ hub.title }}</a>
+      </div>
+
+      <h1 class="post__title">{{ page.title }}</h1>
+
+      <div class="post__meta">
+        <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
+        {% if page.reading_time %}
+        <span class="post__reading-time">{{ page.reading_time }} min read</span>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if page.extra.image %}
+  <div class="post__image">
+    <div class="container">
+      <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.image_alt | default(value=page.title) }}">
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="container">
+    <div class="content">
+      {{ page.content | safe }}
+
+      <aside class="series-note">
+        {% if page.extra.company %}
+        <p>
+          <strong>{{ page.extra.company }}</strong>{% if page.extra.location %}, {{ page.extra.location }}{% endif %}.
+          {% if page.extra.interviewee %}Interview with {{ page.extra.interviewee }}.{% endif %}
+          {% if page.extra.company_url %}<a href="{{ page.extra.company_url }}" rel="noopener">Company website</a>.{% endif %}
+          <a href="{{ get_url(path='sustainable-northbay/map/') }}">Find them on the map</a>.
+        </p>
+        {% endif %}
+        <p>
+          {{ hub.extra.series_note }}
+          {% if page.extra.porches_url %}<a href="{{ page.extra.porches_url }}" rel="noopener">A version of this piece first ran on Porches</a>.{% endif %}
+          {% if page.extra.disclosure %}{{ page.extra.disclosure }}{% endif %}
+        </p>
+      </aside>
+
+      {% if page.lower or page.higher %}
+      <nav class="series-nav" aria-label="More from the series">
+        {% if page.lower %}<a class="series-nav__prev" href="{{ page.lower.permalink }}">&larr; {{ page.lower.title }}</a>{% endif %}
+        {% if page.higher %}<a class="series-nav__next" href="{{ page.higher.permalink }}">{{ page.higher.title }} &rarr;</a>{% endif %}
+      </nav>
+      {% endif %}
+
+      <p class="series-back"><a href="{{ hub.permalink }}">All of {{ hub.title }} &rarr;</a></p>
+    </div>
+  </div>
+</article>
+{% endblock %}

@@ -10,7 +10,7 @@ button_label = "Get in touch"
 button_url = "mailto:hello@polycultureresearch.com"
 +++
 
-{% band(bg="cream", image="/images/ucsc_field_overlooking_monterrey_bay.jpeg", image_alt="Field overlooking Monterey Bay", image_side="right") %}
+{% <band bg="cream" image="/images/ucsc_field_overlooking_monterrey_bay.jpeg" image_alt="Field overlooking Monterey Bay" image_side="right"> %}
 <span class="eyebrow">Measure what matters</span>
 
 ## Establish a ground truth
@@ -28,9 +28,9 @@ For sustainability-focused companies, this is especially powerful. Business KPIs
 - Data transformation encoded in a dbt data model that is version controlled, tested, and documented
 - A semantic data layer that makes metrics consistent across every tool your team uses
 - Dashboards that surface the numbers people actually trust and act on
-{% end %}
+{% </band> %}
 
-{% band(bg="white", image="/images/forest_hike.jpeg", image_alt="Hiking through a forest", image_side="left") %}
+{% <band bg="white" image="/images/forest_hike.jpeg" image_alt="Hiking through a forest" image_side="left"> %}
 <span class="eyebrow">Know what's actually driving results</span>
 
 ## Understand what moves your business
@@ -49,9 +49,9 @@ This matters especially in sustainability work, where the pressure to show impac
 - Lift measurement for campaigns, product changes, and sustainability initiatives
 - Causal analysis of historical data — difference-in-differences, synthetic controls, regression discontinuity
 - Honest, clear reporting on what you know, what you don't, and how confident you should be
-{% end %}
+{% </band> %}
 
-{% band(bg="mist", image="/images/alamany_farm.jpeg", image_alt="Alemany Farm", image_side="right") %}
+{% <band bg="mist" image="/images/alamany_farm.jpeg" image_alt="Alemany Farm" image_side="right"> %}
 <span class="eyebrow">Build trust in your data</span>
 
 ## Build trust in data by building trustworthy data products
@@ -70,9 +70,9 @@ This foundation is also what makes AI applications trustworthy. Everyone is expl
 - Alerts before bad data reaches your dashboards or your models
 - AI-ready data infrastructure and context layers for LLM applications
 - Documentation and training so your team owns it going forward
-{% end %}
+{% </band> %}
 
-{% band(bg="white", image="/images/maravatio_creek.jpeg", image_alt="Creek in Maravatio", image_side="left") %}
+{% <band bg="white" image="/images/maravatio_creek.jpeg" image_alt="Creek in Maravatio" image_side="left"> %}
 <span class="eyebrow">Get ahead of what's coming</span>
 
 ## Predict before you react
@@ -91,4 +91,4 @@ This is as applicable to sustainability as to business. Predicting which supplie
 - Behavioral cohort analysis and feature adoption modeling
 - Environmental risk scoring and impact forecasting
 - Experimentation frameworks for testing interventions before you scale them
-{% end %}
+{% </band> %}

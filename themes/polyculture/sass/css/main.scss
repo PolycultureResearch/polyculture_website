@@ -1011,3 +1011,221 @@ blockquote {
     text-align: center;
   }
 }
+
+// ===========================================
+// Navigation with six items: keep each label and the logo on one line
+// ===========================================
+
+.nav__link,
+.nav__logo {
+  white-space: nowrap;
+}
+
+@media (min-width: #{$tablet + 1px}) and (max-width: 900px) {
+  .nav__menu { gap: 1.25rem; }
+}
+
+// ===========================================
+// Projects index and project pages
+// ===========================================
+
+.project-list {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 960px;
+  margin: 1rem auto 0;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  background: $white;
+  border: 1px solid $light-gray;
+  border-radius: 14px;
+  overflow: hidden;
+  color: $dark;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    color: $dark;
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba($slate, 0.14);
+  }
+
+  // Alternate the image side down the page.
+  &:nth-child(even) &__media {
+    order: 2;
+  }
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+
+    &:nth-child(even) &__media {
+      order: 0;
+    }
+  }
+
+  &__media {
+    min-height: 300px;
+    background: #F1ECE3;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    // For diagrams and screenshots that should not be cropped.
+    &--contain {
+      background: $white;
+      padding: 1.25rem;
+
+      img {
+        object-fit: contain;
+        max-height: 340px;
+      }
+    }
+
+    @media (max-width: $tablet) {
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.25rem 2.25rem 2rem;
+
+    @media (max-width: $tablet) {
+      padding: 1.5rem;
+    }
+  }
+
+  &__title {
+    font-size: 1.6rem;
+    margin: 0 0 0.6rem;
+  }
+
+  &__description {
+    color: rgba($dark, 0.75);
+    margin-bottom: 1.25rem;
+  }
+
+  &__link {
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: $secondary;
+  }
+
+  &:hover &__link {
+    color: $primary;
+  }
+}
+
+.project {
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  &__figure {
+    margin-top: 0;
+
+    img {
+      max-height: 560px;
+      object-fit: contain;
+      background: $white;
+      border: 1px solid $light-gray;
+    }
+  }
+}
+
+// ===========================================
+// Sustainable North Bay (intro + series articles)
+// ===========================================
+
+.northbay {
+  &__signature {
+    font-family: $font-heading;
+    font-weight: 600;
+    color: $slate;
+  }
+
+  &__articles {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid $light-gray;
+  }
+}
+
+// Pink kicker above a series title ("Ryan Johnston of Biotic Ferments"),
+// matching the tag style on the main blog.
+.post-card__tags span,
+.post__tags span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $primary;
+}
+
+.post__tags span {
+  font-size: 0.8rem;
+}
+
+// Card titles and thumbnails sit inside .content here, so undo its
+// prose-link underline and image margins.
+.content .post-card {
+  a { text-decoration: none; }
+  img { margin: 0; }
+  h2 { margin-top: 0; }
+}
+
+// Series cards without a photo use the full width.
+.post-card--no-image {
+  grid-template-columns: 1fr;
+}
+
+// "About this piece" box at the foot of a series article.
+.series-note {
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  background: $white;
+  border: 1px solid $light-gray;
+  border-left: 3px solid $secondary;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba($dark, 0.8);
+
+  p:last-child { margin-bottom: 0; }
+}
+
+.series-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 0.95rem;
+
+  &__next {
+    margin-left: auto;
+    text-align: right;
+  }
+}
+
+.series-back {
+  margin-top: 2rem;
+  font-family: $font-heading;
+  font-weight: 600;
+}

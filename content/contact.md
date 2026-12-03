@@ -7,6 +7,6 @@ Whether you have a specific data challenge or just a sense that your analytics c
 
 I work with sustainability-focused companies anywhere in the world. First conversations are exploratory and low-pressure — the goal is to understand your situation and figure out whether we'd be a good fit.
 
-{{ button(url="mailto:hello@polycultureresearch.com", label="hello@polycultureresearch.com") }}
+{{ <button url="mailto:hello@polycultureresearch.com" label="hello@polycultureresearch.com" /> }}
 
 Polyculture Research is based in Petaluma, California. I typically respond within one business day.

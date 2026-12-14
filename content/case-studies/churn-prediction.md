@@ -1,4 +1,5 @@
 +++
+aliases = ["/projects/churn-prediction/"]
 date = "2024-02-10"
 title = "Reducing Churn Through Early Intervention"
 description = "Predictive Analytics — B2B SaaS"

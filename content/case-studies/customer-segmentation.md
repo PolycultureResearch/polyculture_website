@@ -1,4 +1,5 @@
 +++
+aliases = ["/projects/customer-segmentation/"]
 date = "2024-04-20"
 title = "Personalization Through Behavioral Segmentation"
 description = "Predictive Analytics — E-commerce"

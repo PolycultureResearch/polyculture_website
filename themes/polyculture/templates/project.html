@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{# A single project page under /projects/.
+   Front matter [extra]: kind (eyebrow label), image, image_alt,
+   and [[extra.links]] with label, url and optional style = "secondary". #}
+
+{% block content %}
+<article class="page project">
+  <header class="page__header">
+    <div class="container">
+      {% if page.extra.kind %}<span class="eyebrow">{{ page.extra.kind }}</span>{% endif %}
+      <h1 class="page__title">{{ page.title }}</h1>
+      {% if page.description %}
+      <p class="page__description">{{ page.description }}</p>
+      {% endif %}
+      {% if page.extra.links %}
+      <div class="project__links">
+        {% for link in page.extra.links %}
+        <a class="button button--{{ link.style | default(value='primary') }}" href="{{ get_url(path=link.url) }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="content">
+      {% if page.extra.image %}
+      <figure class="content-figure project__figure">
+        <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.image_alt | default(value='') }}">
+      </figure>
+      {% endif %}
+
+      {{ page.content | safe }}
+
+      <p class="series-back"><a href="{{ get_url(path='projects/') }}">&larr; All projects</a></p>
+    </div>
+  </div>
+</article>
+{% endblock %}

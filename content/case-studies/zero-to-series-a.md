@@ -1,4 +1,5 @@
 +++
+aliases = ["/projects/zero-to-series-a/"]
 date = "2024-01-15"
 title = "Building Analytics from Zero to Series A"
 description = "Data Infrastructure — B2C SaaS"

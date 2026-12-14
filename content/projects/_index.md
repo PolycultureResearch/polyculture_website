@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-# description = "Special projects from the team at Polyculture Research."
+description = "Special projects from the team at Polyculture Research."
 template = "projects.html"
 page_template = "project.html"
 

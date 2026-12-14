@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Work that Polyculture Research leads on its own, outside of client engagements."
+# description = "Special projects from the team at Polyculture Research."
 template = "projects.html"
 page_template = "project.html"
 
@@ -19,7 +19,7 @@ link_label = "See the map and interviews"
 [[extra.projects]]
 title = "Breakdown"
 kind = "Open engine for metric trees"
-description = "Write down how your business metrics cause one another, and Breakdown finds what moved when a number changes."
+description = "Build a causal map to your business, and rapidly find the root cause when an important metric changes."
 image = "/images/breakdown_mrr_tree.png"
 image_alt = "A metric tree for Net New Monthly Recurring Revenue rendered in Breakdown"
 image_fit = "contain"

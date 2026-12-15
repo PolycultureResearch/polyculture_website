@@ -646,7 +646,8 @@ blockquote {
 
 // Buttons in body content (via the button shortcode) opt out of the
 // prose-link underline that `.content a` applies.
-.content a.button {
+.content a.button,
+.band__text a.button {
   display: inline-block;
   margin-top: 0.5rem;
   text-decoration: none;
@@ -654,6 +655,11 @@ blockquote {
   &:hover {
     text-decoration: none;
   }
+}
+
+// `.band__text a` also sets the link color, which would turn the label blue.
+.band__text a.button--primary {
+  color: $white;
 }
 
 // ===========================================

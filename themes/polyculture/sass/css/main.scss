@@ -646,7 +646,8 @@ blockquote {
 
 // Buttons in body content (via the button shortcode) opt out of the
 // prose-link underline that `.content a` applies.
-.content a.button {
+.content a.button,
+.band__text a.button {
   display: inline-block;
   margin-top: 0.5rem;
   text-decoration: none;
@@ -654,6 +655,11 @@ blockquote {
   &:hover {
     text-decoration: none;
   }
+}
+
+// `.band__text a` also sets the link color, which would turn the label blue.
+.band__text a.button--primary {
+  color: $white;
 }
 
 // ===========================================
@@ -1228,4 +1234,470 @@ blockquote {
   margin-top: 2rem;
   font-family: $font-heading;
   font-weight: 600;
+}
+
+// ===========================================
+// Offer landing page (offer.html)
+// A fixed-price offer laid out like a spec sheet: the price and terms
+// are stated up front, in the same type and color system as the rest
+// of the site.
+// ===========================================
+
+// The closing band meets the footer, which is the same slate.
+.main:has(.offer) + .footer {
+  margin-top: 0;
+  border-top: 1px solid rgba($white, 0.12);
+}
+
+.offer-hero {
+  padding: 4.5rem 0 4.5rem;
+  text-align: center;
+
+  @media (max-width: $tablet) {
+    padding: 3rem 0 3.25rem;
+  }
+
+  &__title {
+    font-size: clamp(2.5rem, 7.5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.25rem;
+    text-wrap: balance;
+  }
+
+  &__lead {
+    font-size: clamp(1.08rem, 2.1vw, 1.3rem);
+    line-height: 1.55;
+    color: rgba($dark, 0.78);
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+    text-wrap: pretty;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+}
+
+// Price, timeline and lock-in, stated before anything else.
+.offer-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 860px;
+  margin: 0 auto 2.5rem;
+  background: $white;
+  border: 1px solid $light-gray;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba($slate, 0.08);
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+.offer-fact {
+  display: flex;
+  flex-direction: column-reverse; // label is the <dt>, but the value reads first
+  justify-content: flex-end;
+  padding: 1.6rem 1.25rem 1.5rem;
+  border-left: 1px solid $light-gray;
+
+  &:first-child {
+    border-left: none;
+  }
+
+  @media (max-width: $tablet) {
+    padding: 1.25rem;
+    border-left: none;
+    border-top: 1px solid $light-gray;
+
+    &:first-child {
+      border-top: none;
+    }
+  }
+
+  &__value {
+    margin: 0;
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $slate;
+  }
+
+  &:first-child &__value {
+    color: $primary;
+  }
+
+  &__label {
+    margin-top: 0.45rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: rgba($dark, 0.65);
+  }
+}
+
+.offer-prose {
+  font-size: 1.08rem;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Heading on the left, detail on the right.
+.offer-split {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 3.5rem;
+  align-items: start;
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  &__head {
+    h2 {
+      margin-top: 0;
+    }
+
+    p {
+      color: rgba($dark, 0.72);
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Section headings share the two-accent rule used by the prose bands.
+.offer-split__head h2,
+.offer-heading {
+  &::after {
+    content: '';
+    display: block;
+    width: 52px;
+    height: 3px;
+    margin-top: 0.85rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, $primary, $secondary);
+  }
+}
+
+.offer-split__head h2 {
+  margin-bottom: 1rem;
+}
+
+.offer-heading {
+  margin: 0 0 2.25rem;
+}
+
+// "Sound familiar?" Each card opens with something a buyer says.
+.offer-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.offer-quote {
+  background: $white;
+  border: 1px solid $light-gray;
+  border-top: 3px solid $secondary;
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+
+  &__title {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+    text-wrap: balance;
+  }
+
+  &__body {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba($dark, 0.78);
+    margin: 0;
+  }
+}
+
+// Label and detail rows, used for what we look at and for the terms.
+.offer-spec {
+  margin: 0;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 0.25rem 1.5rem;
+    padding: 1.05rem 0;
+    border-top: 1px solid $light-gray;
+
+    &:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  dt {
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: $slate;
+    padding-top: 0.1rem;
+  }
+
+  dd {
+    margin: 0;
+    line-height: 1.6;
+    color: rgba($dark, 0.82);
+  }
+
+  &__points {
+    margin: 0;
+    padding-left: 1.1rem;
+
+    li:last-child { margin-bottom: 0; }
+  }
+
+  &--boxed {
+    background: $white;
+    border: 1px solid $light-gray;
+    border-radius: 14px;
+    padding: 1.75rem;
+
+    @media (max-width: 600px) {
+      padding: 1.25rem;
+    }
+  }
+}
+
+.offer-report {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 2rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.5rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  &__label {
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba($slate, 0.8);
+    margin-bottom: 1.1rem;
+  }
+
+  &__num {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: $secondary;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.offer-note {
+  background: $white;
+  border: 1px solid $light-gray;
+  border-left: 3px solid $primary;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+
+  &__title {
+    font-size: 1.1rem;
+    margin: 0 0 0.35rem;
+  }
+
+  p {
+    margin: 0;
+    color: rgba($dark, 0.8);
+  }
+}
+
+.offer-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.offer-step {
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 2px solid $light-gray;
+
+  &__num {
+    display: block;
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: $secondary;
+    margin-bottom: 0.6rem;
+  }
+
+  &__title {
+    font-size: 1.08rem;
+    margin: 0 0 0.4rem;
+  }
+
+  &__body {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: rgba($dark, 0.75);
+    margin: 0;
+  }
+}
+
+// Booking form, a white card on the slate closing band.
+.offer-form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: left;
+  background: $white;
+  border-radius: 14px;
+
+  &[hidden] { display: none; }
+
+  @media (max-width: $mobile) {
+    padding: 1.5rem 1.25rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: $slate;
+  }
+
+  // Not input[type="text"]: the HTML minifier drops that default attribute.
+  &__field input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    font-family: $font-body;
+    font-size: 1rem;
+    color: $dark;
+    background: $white;
+    border: 1px solid rgba($slate, 0.6);
+    border-radius: 8px;
+
+    &:focus {
+      outline: 3px solid rgba($secondary, 0.4);
+      border-color: $secondary;
+    }
+  }
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    input {
+      flex-shrink: 0;
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: $primary;
+      cursor: pointer;
+    }
+
+    label { margin: 0; cursor: pointer; }
+  }
+
+  // Keep the form short: ask for a number only when a call is wanted.
+  &:has(#book-call:not(:checked)) &__phone { display: none; }
+
+  &__optional {
+    font-weight: 400;
+    color: rgba($dark, 0.65);
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 0.4rem;
+
+    &:disabled { opacity: 0.65; cursor: default; }
+  }
+}
+
+.offer-cta .offer-form__status {
+  margin: 1.25rem auto 0;
+  color: $white;
+
+  &:empty { display: none; }
+  &:focus { outline: none; }
+}
+
+.offer-cta .offer-form__questions {
+  margin: 1.5rem auto 0;
+  font-size: 1rem;
+
+  a {
+    color: $white;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.offer-why {
+  font-size: 1.05rem;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  &__link {
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
 }

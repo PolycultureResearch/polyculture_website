@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{# Landing page for a fixed-price offer (Groundwork, the Trust in Data Assessment).
+   All copy lives in the page's front matter under [extra]; the markdown
+   body is the prose band under the hero. See content/groundwork.md. #}
+
+{% block head %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "{{ page.title }}: {{ page.extra.kicker }}",
+    "description": "{{ page.description }}",
+    "provider": { "@type": "Organization", "name": "{{ config.title }}", "url": "{{ config.base_url }}" },
+    "offers": { "@type": "Offer", "price": "{{ page.extra.price_usd }}", "priceCurrency": "USD", "url": "{{ current_url }}" }
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+{% set x = page.extra %}
+<article class="offer">
+
+  {# ---------------- Hero: the question, the offer, the price ---------------- #}
+  <header class="offer-hero">
+    <div class="container">
+      <span class="eyebrow">{{ x.kicker }}</span>
+      <h1 class="offer-hero__title">{{ page.title }}</h1>
+      <p class="offer-hero__lead">{{ x.lead }}</p>
+
+      <dl class="offer-facts">
+        {% for fact in x.facts %}
+        <div class="offer-fact">
+          <dt class="offer-fact__label">{{ fact.label }}</dt>
+          <dd class="offer-fact__value">{{ fact.value }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+
+      <div class="offer-hero__actions">
+        <a class="button button--primary" href="{{ x.cta.url }}">{{ x.cta.label }}</a>
+        <a class="button button--secondary" href="#what-you-get">{{ x.cta.secondary_label }}</a>
+      </div>
+    </div>
+  </header>
+
+  {# ---------------- Prose band from the markdown body ---------------- #}
+  <section class="band band--white">
+    <div class="band__inner">
+      <div class="band__text offer-prose">
+        {{ page.content | safe }}
+      </div>
+    </div>
+  </section>
+
+  {# ---------------- Sound familiar? ---------------- #}
+  {% if x.familiar %}
+  <section class="band band--cream">
+    <div class="band__inner">
+      <h2 class="offer-heading">{{ x.familiar.heading }}</h2>
+      <div class="offer-quotes">
+        {% for item in x.familiar.items %}
+        <div class="offer-quote">
+          <h3 class="offer-quote__title">&ldquo;{{ item.title }}&rdquo;</h3>
+          <p class="offer-quote__body">{{ item.body }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {# ---------------- What we look at ---------------- #}
+  <section class="band band--white">
+    <div class="band__inner offer-split">
+      <div class="offer-split__head">
+        <h2>{{ x.inputs.heading }}</h2>
+        {% if x.inputs.intro %}<p>{{ x.inputs.intro }}</p>{% endif %}
+      </div>
+      <dl class="offer-spec">
+        {% for item in x.inputs.items %}
+        <div class="offer-spec__row">
+          <dt>{{ item.title }}</dt>
+          <dd>{{ item.body }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </section>
+
+  {# ---------------- What you get ---------------- #}
+  <section class="band band--mist" id="what-you-get">
+    <div class="band__inner offer-split">
+      <div class="offer-split__head">
+        <h2>{{ x.report.heading }}</h2>
+        {% if x.report.intro %}<p>{{ x.report.intro }}</p>{% endif %}
+      </div>
+      <div>
+        <p class="offer-report__label">{{ x.report.list_label }}</p>
+        <ol class="offer-report">
+          {% for item in x.report.items %}
+          <li><span class="offer-report__num" aria-hidden="true">{{ loop.index }}</span><span>{{ item }}</span></li>
+          {% endfor %}
+        </ol>
+        <div class="offer-note">
+          <h3 class="offer-note__title">{{ x.report.call_title }}</h3>
+          <p>{{ x.report.call_body }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------------- How it goes ---------------- #}
+  <section class="band band--white">
+    <div class="band__inner">
+      <h2 class="offer-heading">{{ x.steps.heading }}</h2>
+      <ol class="offer-steps">
+        {% for step in x.steps.items %}
+        <li class="offer-step">
+          <span class="offer-step__num" aria-hidden="true">{{ loop.index }}</span>
+          <h3 class="offer-step__title">{{ step.title }}</h3>
+          <p class="offer-step__body">{{ step.body }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {# ---------------- The terms ---------------- #}
+  <section class="band band--cream">
+    <div class="band__inner offer-split">
+      <div class="offer-split__head">
+        <h2>{{ x.terms.heading }}</h2>
+        {% if x.terms.intro %}<p>{{ x.terms.intro | markdown(inline=true) | safe }}</p>{% endif %}
+      </div>
+      <dl class="offer-spec offer-spec--boxed">
+        {% for item in x.terms.items %}
+        <div class="offer-spec__row">
+          <dt>{{ item.title }}</dt>
+          <dd>
+            {% if item.points %}
+            <ul class="offer-spec__points">
+              {% for point in item.points %}<li>{{ point }}</li>{% endfor %}
+            </ul>
+            {% else %}{{ item.body }}{% endif %}
+          </dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </section>
+
+  {# ---------------- Why Polyculture Research ---------------- #}
+  <section class="band band--white">
+    <div class="band__inner offer-split">
+      <div class="offer-split__head">
+        <h2>{{ x.why.heading }}</h2>
+      </div>
+      <div class="offer-why">
+        {% for p in x.why.paragraphs %}
+        <p>{{ p }}</p>
+        {% endfor %}
+        {% if x.why.link_url %}
+        <p><a class="offer-why__link" href="{{ get_url(path=x.why.link_url) }}">{{ x.why.link_label }} &rarr;</a></p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------------- Closing call to action ---------------- #}
+  <section class="cta-band offer-cta" id="book">
+    <div class="container">
+      <h2>{{ x.closing.title }}</h2>
+      <p>{{ x.closing.text }}</p>
+
+      {# js/offer-form.js submits this in place. With no endpoint set, it
+         opens an email with the answers filled in instead. #}
+      <form class="offer-form" method="post"
+            action="{% if x.form.endpoint %}{{ x.form.endpoint }}{% else %}mailto:{{ x.form.email }}{% endif %}"
+            data-endpoint="{{ x.form.endpoint }}" data-email="{{ x.form.email }}" data-success="{{ x.form.success }}">
+        {% if x.form.access_key %}<input type="hidden" name="access_key" value="{{ x.form.access_key }}">{% endif %}
+        <input type="hidden" name="subject" value="{{ x.form.subject }}">
+
+        <div class="offer-form__field">
+          <label for="book-name">Name</label>
+          <input id="book-name" type="text" name="name" autocomplete="name" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="book-email">Work email</label>
+          <input id="book-email" type="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="book-company">Company</label>
+          <input id="book-company" type="text" name="company" autocomplete="organization" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="book-note">{{ x.form.note_label }} <span class="offer-form__optional">(optional)</span></label>
+          <input id="book-note" type="text" name="note">
+        </div>
+        <div class="offer-form__check">
+          <input id="book-call" type="checkbox" name="call" value="Yes">
+          <label for="book-call">{{ x.form.call_label }}</label>
+        </div>
+        {# Shown once the box above is checked (see .offer-form__phone). #}
+        <div class="offer-form__field offer-form__phone">
+          <label for="book-phone">Phone <span class="offer-form__optional">(optional)</span></label>
+          <input id="book-phone" type="tel" name="phone" autocomplete="tel">
+        </div>
+
+        <button class="button button--primary offer-form__submit" type="submit">{{ x.form.button_label }}</button>
+      </form>
+      <p class="offer-form__status" role="status" tabindex="-1"></p>
+
+      <p class="offer-form__questions"><a href="{{ x.form.call_url }}" target="_blank" rel="noopener" data-after="{{ x.form.after_sending }}">{{ x.form.questions }}</a></p>
+    </div>
+  </section>
+
+  <script src="{{ get_url(path='js/offer-form.js') }}" defer></script>
+
+</article>
+{% endblock %}

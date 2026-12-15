@@ -10,6 +10,18 @@ button_label = "Get in touch"
 button_url = "mailto:hello@polycultureresearch.com"
 +++
 
+{% <band bg="white"> %}
+<span class="eyebrow">Start here</span>
+
+## Groundwork: the Trust in Data Assessment
+
+Do you trust your numbers? Most teams have a few good reasons to hesitate. In one week, we find yours and give you a prioritized plan to fix them, ready to take to your board or your boss.
+
+It costs $5,000, fixed. The plan is yours, whoever builds it. If you hire us to build it, we credit half of the assessment fee toward that work.
+
+{{ <button url="/groundwork/" label="See how Groundwork works" /> }}
+{% </band> %}
+
 {% <band bg="cream" image="/images/ucsc_field_overlooking_monterrey_bay.jpeg" image_alt="Field overlooking Monterey Bay" image_side="right"> %}
 <span class="eyebrow">Measure what matters</span>
 

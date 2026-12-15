@@ -131,13 +131,19 @@
     <div class="band__inner offer-split">
       <div class="offer-split__head">
         <h2>{{ x.terms.heading }}</h2>
-        {% if x.terms.intro %}<p>{{ x.terms.intro }}</p>{% endif %}
+        {% if x.terms.intro %}<p>{{ x.terms.intro | markdown(inline=true) | safe }}</p>{% endif %}
       </div>
       <dl class="offer-spec offer-spec--boxed">
         {% for item in x.terms.items %}
         <div class="offer-spec__row">
           <dt>{{ item.title }}</dt>
-          <dd>{{ item.body }}</dd>
+          <dd>
+            {% if item.points %}
+            <ul class="offer-spec__points">
+              {% for point in item.points %}<li>{{ point }}</li>{% endfor %}
+            </ul>
+            {% else %}{{ item.body }}{% endif %}
+          </dd>
         </div>
         {% endfor %}
       </dl>
@@ -162,13 +168,54 @@
   </section>
 
   {# ---------------- Closing call to action ---------------- #}
-  <section class="cta-band offer-cta">
+  <section class="cta-band offer-cta" id="book">
     <div class="container">
       <h2>{{ x.closing.title }}</h2>
       <p>{{ x.closing.text }}</p>
-      <a class="button button--primary" href="{{ x.cta.url }}">{{ x.cta.label }}</a>
+
+      {# js/offer-form.js submits this in place. With no endpoint set, it
+         opens an email with the answers filled in instead. #}
+      <form class="offer-form" method="post"
+            action="{% if x.form.endpoint %}{{ x.form.endpoint }}{% else %}mailto:{{ x.form.email }}{% endif %}"
+            data-endpoint="{{ x.form.endpoint }}" data-email="{{ x.form.email }}" data-success="{{ x.form.success }}">
+        {% if x.form.access_key %}<input type="hidden" name="access_key" value="{{ x.form.access_key }}">{% endif %}
+        <input type="hidden" name="subject" value="{{ x.form.subject }}">
+
+        <div class="offer-form__field">
+          <label for="book-name">Name</label>
+          <input id="book-name" type="text" name="name" autocomplete="name" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="book-email">Work email</label>
+          <input id="book-email" type="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="book-company">Company</label>
+          <input id="book-company" type="text" name="company" autocomplete="organization" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="book-note">{{ x.form.note_label }} <span class="offer-form__optional">(optional)</span></label>
+          <input id="book-note" type="text" name="note">
+        </div>
+        <div class="offer-form__check">
+          <input id="book-call" type="checkbox" name="call" value="Yes">
+          <label for="book-call">{{ x.form.call_label }}</label>
+        </div>
+        {# Shown once the box above is checked (see .offer-form__phone). #}
+        <div class="offer-form__field offer-form__phone">
+          <label for="book-phone">Phone <span class="offer-form__optional">(optional)</span></label>
+          <input id="book-phone" type="tel" name="phone" autocomplete="tel">
+        </div>
+
+        <button class="button button--primary offer-form__submit" type="submit">{{ x.form.button_label }}</button>
+      </form>
+      <p class="offer-form__status" role="status" tabindex="-1"></p>
+
+      <p class="offer-form__questions"><a href="{{ x.form.call_url }}" target="_blank" rel="noopener" data-after="{{ x.form.after_sending }}">{{ x.form.questions }}</a></p>
     </div>
   </section>
+
+  <script src="{{ get_url(path='js/offer-form.js') }}" defer></script>
 
 </article>
 {% endblock %}

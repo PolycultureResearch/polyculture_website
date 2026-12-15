@@ -20,8 +20,8 @@ lead = "Do you trust your numbers? Most teams have a few good reasons to hesitat
 price_usd = "5000"
 
 [extra.cta]
-label = "Email us to book"
-url = "mailto:hello@polycultureresearch.com?subject=Groundwork"
+label = "Book Groundwork"
+url = "#book"
 secondary_label = "See what you get"
 
 # The three facts under the headline.
@@ -118,11 +118,11 @@ body = "A video call that is all questions and answers."
 # ---- The terms ----
 [extra.terms]
 heading = "The terms"
-intro = "No sales process and no scoping meetings. Book directly or grab 20 minutes with a senior scientist if you have questions first."
+intro = "No sales process and no scoping meetings. Book directly or [grab 20 minutes with a senior scientist](https://calendar.app.google/u3wonXS2EwfGp358A) if you have questions first."
 
 [[extra.terms.items]]
 title = "Price"
-body = "$5,000, fixed. This is an off-the-shelf product, so there is nothing to negotiate."
+body = "$5,000, fixed."
 
 [[extra.terms.items]]
 title = "Timeline"
@@ -133,12 +133,20 @@ title = "Scope"
 body = "Up to one warehouse, one transformation layer, one BI tool, and about five main data sources. You don't need all of these in place to start. Larger organizations can scope a single business domain, with more domains available as add-ons."
 
 [[extra.terms.items]]
+title = "Deliverables"
+points = [
+  "A detailed report on your data systems, including current strengths, weaknesses, and risks.",
+  "A tailor-made plan for trustworthy data, including a prioritized list of fixes, complete with effort estimates to help you plan for costs.",
+  "A video call with a senior scientist to answer all your questions.",
+]
+
+[[extra.terms.items]]
 title = "No lock-in"
 body = "The plan is yours. Build it in-house, put it out to bid, or hire us to build it."
 
 [[extra.terms.items]]
-title = "Half credited"
-body = "If you hire us to build the plan, we credit half of the assessment fee toward that work, including half of any add-ons."
+title = "Credit toward implementation"
+body = "If you hire us to build the plan, we credit half of the assessment fee toward that work."
 
 # ---- Why Polyculture Research ----
 [extra.why]
@@ -153,7 +161,27 @@ link_url = "/services/"
 # ---- Closing band ----
 [extra.closing]
 title = "Know what it takes to trust your data"
-text = "In one week, for $5,000, you get a plan you can defend. Email us a line or two about your stack and what you want to do next. We typically reply within one business day."
+text = "In one week, for $5,000, you get a plan you can defend. Tell us who you are, and we'll reply with next steps, typically within one business day."
+
+# ---- Booking form (in the closing band) ----
+[extra.form]
+# Where submissions go: Web3Forms, which emails them to the address the key was made with.
+# The key is public by design. Keep it out of the endpoint URL: their firewall blocks that form.
+# While this is empty, the button opens the visitor's email app with their
+# answers filled in, addressed to the email below.
+endpoint = "https://api.web3forms.com/submit"
+access_key = "38a9e96d-d5f3-4807-b8b8-1252b844bb8b"
+email = "hello@polycultureresearch.com"
+subject = "Book Groundwork"
+button_label = "Book Groundwork"
+note_label = "Your data stack, or what you want to do with your data"
+call_label = "Call me to talk it over"
+success = "Thanks, we have your request. We'll reply with next steps, typically within one business day."
+# Google Calendar page for a 20-minute call about Groundwork. Also linked in the terms intro above.
+call_url = "https://calendar.app.google/u3wonXS2EwfGp358A"
+questions = "Questions first? Book 20 minutes with a senior scientist."
+# Replaces the line above once the form has been sent.
+after_sending = "Want to talk sooner? Pick a time for a 20-minute call."
 +++
 
 ## Your roadmap to trustworthy data

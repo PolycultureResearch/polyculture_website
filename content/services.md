@@ -52,7 +52,7 @@ examples = [
   "Keeping you current as data tools change",
 ]
 price = "Monthly retainer."
-link_label = "Talk about a retainer"
+link_label = "Let's talk about a retainer"
 link_url = "/contact/"
 
 [extra.cta]
@@ -83,7 +83,7 @@ Hiring a data team takes months, and you need several people to cover data engin
 
 We advise on your data and AI strategy and implement what you need. As your company grows and data tools change, we update the plan with you and keep your systems current.
 
-{{ <button url="/contact/" label="Talk about a retainer" /> }}
+{{ <button url="/contact/" label="Let's talk about a retainer" /> }}
 {% </band> %}
 
 {% <band bg="cream" image="/images/ucsc_field_overlooking_monterrey_bay.jpeg" image_alt="Field overlooking Monterey Bay" image_side="right"> %}

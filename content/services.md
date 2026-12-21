@@ -74,6 +74,18 @@ It costs $5,000, fixed. The plan is yours, whoever builds it. If you hire us to 
 {{ <button url="/groundwork/" label="See what Groundwork delivers" /> }}
 {% </band> %}
 
+{% <band bg="mist"> %}
+<span class="eyebrow">For ongoing work</span>
+
+## Evolve: your fractional data team
+
+Hiring a data team takes months, and you need several people to cover data engineering, analytics, data science, and machine learning. Evolve gives you all of those skills on a monthly retainer. It gets going much faster than hiring, and it costs less. Pay for just the time you need, starting at less than $3,000 per month.
+
+We advise on your data and AI strategy and implement what you need. As your company grows and data tools change, we update the plan with you and keep your systems current.
+
+{{ <button url="/contact/" label="Talk about a retainer" /> }}
+{% </band> %}
+
 {% <band bg="cream" image="/images/ucsc_field_overlooking_monterrey_bay.jpeg" image_alt="Field overlooking Monterey Bay" image_side="right"> %}
 <span class="eyebrow">Measure what matters</span>
 

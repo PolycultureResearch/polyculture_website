@@ -929,6 +929,105 @@ blockquote {
 }
 
 // ===========================================
+// Offering cards (Services page)
+// ===========================================
+
+.offerings { padding-top: 0.5rem; }
+
+.offering-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Each card borrows the grid's rows, so titles, lists, prices and links
+// line up across the three cards however long the text is.
+.offering-card {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  background: $white;
+  border: 1px solid $light-gray;
+  border-top: 3px solid $secondary;
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+
+  &__name {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0 0 0.4rem;
+    color: $slate;
+  }
+
+  &__title {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    font-weight: 600;
+    margin: 0 0 0.9rem;
+  }
+
+  &__body {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba($dark, 0.78);
+    margin: 0 0 1.25rem;
+
+    a {
+      color: $secondary;
+      text-decoration: underline;
+      text-decoration-color: rgba($secondary, 0.4);
+      text-underline-offset: 2px;
+
+      &:hover { text-decoration-color: $secondary; }
+    }
+  }
+
+  &__examples {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+
+    p {
+      font-weight: 600;
+      margin: 0 0 0.4rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    li { margin-bottom: 0.35rem; }
+  }
+
+  &__price {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: $slate;
+    border-top: 1px solid $light-gray;
+    padding-top: 1rem;
+    margin: 0 0 0.5rem;
+  }
+
+  &__link {
+    justify-self: start;
+    font-weight: 600;
+    color: $secondary;
+    text-decoration: underline;
+    text-decoration-color: rgba($secondary, 0.4);
+    text-underline-offset: 3px;
+
+    &:hover { text-decoration-color: $secondary; }
+  }
+}
+
+// ===========================================
 // Stats strip
 // ===========================================
 

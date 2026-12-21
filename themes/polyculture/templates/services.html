@@ -4,12 +4,42 @@
 <article class="page">
   <header class="page__header">
     <div class="container">
-      <h1 class="page__title">{{ page.title }}</h1>
-      {% if page.description %}
+      {# The visible heading and blurb come from [extra.offerings] when set.
+         page.title and page.description still feed the browser tab and search results. #}
+      {% set o = page.extra.offerings | default(value=false) %}
+      <h1 class="page__title">{% if o and o.heading %}{{ o.heading }}{% else %}{{ page.title }}{% endif %}</h1>
+      {% if o and o.intro %}
+      <p class="page__description">{{ o.intro }}</p>
+      {% elif page.description %}
       <p class="page__description">{{ page.description }}</p>
       {% endif %}
     </div>
   </header>
+
+  {# The offering cards. Edit in content/services.md [extra.offerings] #}
+  {% if page.extra.offerings %}
+  <section class="band band--cream offerings">
+    <div class="band__inner">
+      <div class="offering-grid">
+        {% for o in page.extra.offerings.items %}
+        <div class="offering-card">
+          <h3 class="offering-card__name">{{ o.name }}</h3>
+          <p class="offering-card__title">{{ o.title }}</p>
+          <p class="offering-card__body">{{ o.body | markdown(inline=true) | safe }}</p>
+          <div class="offering-card__examples">
+            <p>{{ o.examples_label }}</p>
+            <ul>
+              {% for e in o.examples %}<li>{{ e }}</li>{% endfor %}
+            </ul>
+          </div>
+          <p class="offering-card__price">{{ o.price }}</p>
+          <a class="offering-card__link" href="{{ o.link_url }}">{{ o.link_label }}</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
 
   {{ page.content | safe }}
 

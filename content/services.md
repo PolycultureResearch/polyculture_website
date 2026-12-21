@@ -3,11 +3,63 @@ title = "Services"
 description = "We help sustainability-focused companies build the data foundation to make better decisions — for the business and for the planet."
 template = "services.html"
 
+# ---- The three ways to work with us ----
+# heading and intro are the page heading and the blurb under it.
+# The cards follow. A card body can hold markdown links.
+[extra.offerings]
+heading = "Three ways to work with us"
+intro = "Start with whichever one fits. Each delivers real value on its own, and you decide what comes next. Clear, transparent pricing and timelines at every step."
+
+[[extra.offerings.items]]
+name = "Discover"
+title = "Find out what to fix first"
+body = "We assess where your data stands and whether it can support what you want to do next. You get a prioritized plan that's yours to keep. Focus on scoping a specific project, or if you want a roadmap to trustworthy data, consider [Groundwork](/groundwork/)."
+examples_label = "Questions it answers"
+examples = [
+  "What would it take to have solid, trustworthy data?",
+  "Are we ready for agentic analytics?",
+  "Do we have the data to predict churn?",
+]
+price = "Fixed price, quoted up front."
+link_label = "See what Groundwork delivers"
+link_url = "/groundwork/"
+
+[[extra.offerings.items]]
+name = "Build"
+title = "Get a data project done"
+body = "We take on a defined project and deliver it in phases, each with something you can use. You can stop at the end of any phase and keep everything we've built."
+examples_label = "Projects like"
+examples = [
+  "Building the plan from your Groundwork assessment",
+  "Refactoring a dbt project",
+  "Setting up agentic analytics",
+  "Predicting churn and customer lifetime value",
+  "Setting up metric trees with Breakdown",
+]
+price = "Fixed price per phase."
+link_label = "Tell us about your project"
+link_url = "/contact/"
+
+[[extra.offerings.items]]
+name = "Evolve"
+title = "Your fractional data team"
+body = "Much faster to get going and more cost-effective than hiring a data team, with expertise across the full stack. We advise on your data strategy and build it out as your company grows and changes."
+examples_label = "Ongoing work like"
+examples = [
+  "Advising on data and AI strategy",
+  "Maintaining and improving your data systems",
+  "Adding metrics, models, and dashboards",
+  "Keeping you current as data tools change",
+]
+price = "Monthly retainer."
+link_label = "Talk about a retainer"
+link_url = "/contact/"
+
 [extra.cta]
 title = "Not sure where to start?"
-text = "Most engagements begin with a conversation about where data is slowing you down. Let's talk."
-button_label = "Get in touch"
-button_url = "mailto:hello@polycultureresearch.com"
+text = "Start with Groundwork. In one week, you'll know what to fix first and how to fix it."
+button_label = "See if Groundwork is right for you"
+button_url = "/groundwork/"
 +++
 
 {% <band bg="white"> %}
@@ -19,7 +71,7 @@ Do you trust your numbers? Most teams have a few good reasons to hesitate. In on
 
 It costs $5,000, fixed. The plan is yours, whoever builds it. If you hire us to build it, we credit half of the assessment fee toward that work.
 
-{{ <button url="/groundwork/" label="See how Groundwork works" /> }}
+{{ <button url="/groundwork/" label="See what Groundwork delivers" /> }}
 {% </band> %}
 
 {% <band bg="cream" image="/images/ucsc_field_overlooking_monterrey_bay.jpeg" image_alt="Field overlooking Monterey Bay" image_side="right"> %}

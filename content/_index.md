@@ -77,6 +77,10 @@ If to you running a successful business means growing _and_ protecting our envir
 Many companies find themselves in the position where they have a lot of data, but not much actionable insight into their business, because there's always the lingering doubt that the metrics are right. Business meetings get sidetracked by "is the data right?" conversations. We've helped many companies out of that situation.
 
 Data can be complicated, but the playbook for building trustworthy analytics is straightforward. Define the metrics to measure the business, and reach consensus on those definitions across the company. Set those definitions down in code so they can be used over and over again -- treat them as a product. Use software engineering best practices like version control, automated testing, and documentation to make reliable data pipelines and transformations. Set up notifications when something goes wrong. Communicate metrics with robust indications of certainty. We've seen this straightforward plan transform data teams, and transform business meetings, at more than a dozen companies.
+
+If you're not sure which parts of that plan you're missing, start with Groundwork, our one-week, fixed-price assessment.
+
+{{ <button url="/groundwork/" label="See what Groundwork delivers" /> }}
 {% </band> %}
 
 {% <band bg="cream" image="/images/ucsc_field_overlooking_monterrey_bay.jpeg" image_alt="Field overlooking Monterey Bay" image_side="right"> %}

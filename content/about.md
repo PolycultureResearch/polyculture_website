@@ -6,8 +6,9 @@ Polyculture Research is a full-stack data science agency focused on building tru
 
 ## The team
 
-**Devon Sampson Wills**  
-*Analytics Engineering | Causal Inference | Environmental and Sustainability Indicators*
+**[Devon Sampson Wills](/about/devon/)**  
+*Analytics Engineering | Causal Inference | Environmental and Sustainability Indicators*  
+[Read about Devon's winding path to data science](/about/devon/)
 
 **Justin Fung**  
 *Data Engineering | Full-stack Data Science | ML Engineering*
@@ -16,7 +17,7 @@ Polyculture Research is a full-stack data science agency focused on building tru
 *Marketing Analytics | Customer Acquisition Strategy*
 
 **Chelsea Sampson Wills**  
-B*usiness Strategy | Administration*
+*Business Strategy | Administration*
 
 ## Why polyculture? 
 

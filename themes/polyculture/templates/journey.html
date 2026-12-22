@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{# A personal story told as stops along a winding path.
+   The intro comes from the page's [extra] block, the stops from the
+   `stop` component in the page body, and js/journey.js draws the
+   dotted line that winds from photo to photo. #}
+
+{% block content %}
+<article class="page journey-page">
+  <header class="journey-hero">
+    <div class="journey-hero__inner">
+      <div class="journey-hero__text">
+        {% if page.extra.role %}<span class="eyebrow">{{ page.extra.role }}</span>{% endif %}
+        <h1 class="journey-hero__title">{{ page.title }}</h1>
+        {% if page.extra.lead %}<p class="journey-hero__lead">{{ page.extra.lead }}</p>{% endif %}
+        {% if page.extra.intro %}
+        <div class="journey-hero__intro">{{ page.extra.intro | markdown | safe }}</div>
+        {% endif %}
+      </div>
+      {% if page.extra.portrait %}
+      <div class="journey-hero__portrait">
+        <img src="{{ get_url(path=page.extra.portrait) }}" alt="{{ page.extra.portrait_alt | default(value='') }}">
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="journey" data-journey>
+    {{ page.content | safe }}
+  </div>
+
+  {% if page.extra.cta %}
+  <section class="cta-band">
+    <div class="container">
+      <h2>{{ page.extra.cta.title }}</h2>
+      {% if page.extra.cta.text %}<p>{{ page.extra.cta.text }}</p>{% endif %}
+      <a href="{{ page.extra.cta.button_url }}" class="button button--primary">{{ page.extra.cta.button_label }}</a>
+    </div>
+  </section>
+  {% endif %}
+</article>
+
+<script src="{{ get_url(path='js/journey.js') }}" defer></script>
+{% endblock %}

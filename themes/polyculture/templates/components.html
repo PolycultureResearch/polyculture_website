@@ -52,3 +52,39 @@
 {%- if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
 </figure>
 {% endcomponent figure %}
+
+{# One stop on the winding path (journey.html, used by content/devon.md).
+   Stops alternate sides on their own and number themselves in order.
+   Usage in markdown:
+     {% <stop label="Ecology" title="It started in farm fields" image="/images/Pithaya.jpeg" image_alt="..." lesson="..."> %}
+     Prose goes here, in plain markdown.
+     {% </stop> %}
+
+   Params:
+   - label:          short label above the title
+   - title:          the stop's heading
+   - image:          path under /static
+   - image_alt:      alt text for the image
+   - image_position: optional CSS object-position for the square crop (default center)
+   - lesson:         optional line shown under "What I took from it"
+#}
+{% component stop(label="", title="", image="", image_alt="", image_position="center", lesson="") %}
+<section class="journey-stop">
+<div class="journey-stop__media">
+<img src="{{ get_url(path=image) }}" alt="{{ image_alt }}" style="object-position: {{ image_position }}" loading="lazy">
+</div>
+<div class="journey-stop__text">
+{%- if label %}
+<span class="eyebrow">{{ label }}</span>
+{%- endif %}
+<h2 class="journey-stop__title">{{ title }}</h2>
+{{ body | markdown | safe }}
+{%- if lesson %}
+<div class="journey-stop__lesson">
+<span class="journey-stop__lesson-label">What I took from it</span>
+<p>{{ lesson }}</p>
+</div>
+{%- endif %}
+</div>
+</section>
+{% endcomponent stop %}

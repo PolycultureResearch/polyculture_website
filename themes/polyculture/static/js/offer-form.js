@@ -1,4 +1,4 @@
-// Booking form on offer pages (offer.html).
+// Booking form on offer pages (offer.html) and the note form on the contact page (contact.html).
 // With an endpoint, posts the answers and confirms in place. Without one,
 // opens the visitor's email app with the answers filled in.
 (function () {
@@ -45,8 +45,9 @@
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       form.hidden = true;
+      // Offer pages only: the line under the form now offers a call.
       const callLink = document.querySelector('.offer-form__questions a');
-      callLink.textContent = callLink.dataset.after;
+      if (callLink) callLink.textContent = callLink.dataset.after;
       say(success);
     } catch (error) {
       say("That didn't go through. Please try again, or write to " + email + '.');

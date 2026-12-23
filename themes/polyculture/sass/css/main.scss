@@ -1720,7 +1720,8 @@ blockquote {
   }
 
   // Not input[type="text"]: the HTML minifier drops that default attribute.
-  &__field input {
+  &__field input,
+  &__field textarea {
     width: 100%;
     padding: 0.7rem 0.85rem;
     font-family: $font-body;
@@ -1996,6 +1997,91 @@ blockquote {
     letter-spacing: 0.16em;
     color: $primary;
     margin-bottom: 0.3rem;
+  }
+}
+
+// ===========================================
+// Contact page (contact.html)
+// Book a call on the left, send a note on the right. The note form
+// reuses the booking form's card (.offer-form) on a cream background.
+// ===========================================
+
+.contact {
+  &__grid {
+    display: grid;
+    // minmax(0, ...) lets a column shrink below its longest word (the email address).
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+    padding-top: 1.5rem;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  &__prose a {
+    text-decoration: underline;
+    text-decoration-color: rgba($secondary, 0.4);
+    text-underline-offset: 2px;
+  }
+
+  &__call {
+    margin-top: 2.25rem;
+
+    h2 { margin-top: 0; }
+    .button { margin-top: 0.25rem; }
+  }
+
+  // Label and value pairs: email, location, who we work with, reply time.
+  &__details {
+    margin-top: 2.5rem;
+    border-top: 1px solid $light-gray;
+
+    div {
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid $light-gray;
+    }
+
+    dt {
+      font-family: $font-heading;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: $slate;
+      line-height: 1.9;
+    }
+
+    dd { overflow-wrap: anywhere; }
+  }
+
+  &__note {
+    h2 { margin-top: 0; }
+
+    .offer-form {
+      max-width: none;
+      border: 1px solid $light-gray;
+    }
+
+    textarea {
+      display: block;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    [hidden] { display: none; }
+  }
+
+  .offer-form__status {
+    margin: 1.25rem 0 0;
+    font-weight: 600;
+    color: $slate;
+
+    &:empty { display: none; }
+    &:focus { outline: none; }
   }
 }
 

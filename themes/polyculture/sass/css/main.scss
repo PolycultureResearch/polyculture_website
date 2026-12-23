@@ -1879,7 +1879,6 @@ blockquote {
   max-width: $container-width;
   margin: 0 auto;
   padding: 5rem $container-padding 7rem;
-  counter-reset: journey-stop;
 
   @media (max-width: $tablet) {
     padding: 2rem $container-padding 3.5rem;
@@ -1914,7 +1913,6 @@ blockquote {
   grid-template-columns: 1fr 1fr;
   gap: 4.5rem;
   align-items: center;
-  counter-increment: journey-stop;
 
   & + & {
     margin-top: 7rem;
@@ -1942,26 +1940,6 @@ blockquote {
       object-fit: cover;
       border-radius: 16px;
       box-shadow: 0 18px 40px rgba($slate, 0.18);
-    }
-
-    // The stop's number, pinned to the corner of its photo.
-    &::before {
-      content: counter(journey-stop);
-      position: absolute;
-      top: -18px;
-      left: -18px;
-      z-index: 1;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: $slate;
-      border: 3px solid $cream;
-      color: $white;
-      font-family: $font-heading;
-      font-weight: 700;
-      font-size: 1.1rem;
-      line-height: 40px;
-      text-align: center;
     }
   }
 

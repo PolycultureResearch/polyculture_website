@@ -1800,3 +1800,201 @@ blockquote {
     font-size: 0.98rem;
   }
 }
+
+// ===========================================
+// Journey page (journey.html, content/devon.md)
+// A personal story told as stops along a winding path. Photos alternate
+// sides, and js/journey.js draws a dotted line from one photo to the next.
+// ===========================================
+
+.journey-hero {
+  padding: 4.5rem 0 3rem;
+
+  @media (max-width: $tablet) {
+    padding: 3rem 0 2rem;
+  }
+
+  &__inner {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @media (max-width: $tablet) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+
+    @media (max-width: $tablet) {
+      font-size: 2.25rem;
+    }
+  }
+
+  &__lead {
+    font-family: $font-heading;
+    font-weight: 500;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: $slate;
+    margin-bottom: 1.25rem;
+
+    @media (max-width: $tablet) {
+      font-size: 1.2rem;
+    }
+  }
+
+  &__intro p {
+    margin-bottom: 1rem;
+    color: rgba($dark, 0.85);
+  }
+
+  &__portrait img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba($slate, 0.18);
+
+    @media (max-width: $tablet) {
+      max-width: 280px;
+    }
+  }
+}
+
+.journey {
+  position: relative;
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 5rem $container-padding 7rem;
+
+  @media (max-width: $tablet) {
+    padding: 2rem $container-padding 3.5rem;
+  }
+
+  // The dotted line. It sits behind the stops, so each photo covers the
+  // stretch that runs through it.
+  &__path {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+
+    path {
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 0.1 15;
+    }
+
+    @media (max-width: $tablet) {
+      display: none;
+    }
+  }
+}
+
+.journey-stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+
+  & + & {
+    margin-top: 7rem;
+  }
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+
+    & + & {
+      margin-top: 4rem;
+    }
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    justify-self: center;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba($slate, 0.18);
+    }
+  }
+
+  // Every second stop puts its photo on the right.
+  @media (min-width: #{$tablet + 1px}) {
+    &:nth-of-type(even) .journey-stop__media {
+      order: 2;
+    }
+  }
+
+  &__title {
+    font-size: 1.9rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+
+    @media (max-width: $tablet) {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__text {
+    p {
+      margin-bottom: 1rem;
+    }
+
+    a {
+      color: $secondary;
+      text-decoration: underline;
+      text-decoration-color: rgba($secondary, 0.4);
+      text-underline-offset: 2px;
+
+      &:hover { text-decoration-color: $secondary; }
+    }
+  }
+
+  &__lesson {
+    margin-top: 1.5rem;
+    padding: 0.2rem 0 0.2rem 1.1rem;
+    border-left: 3px solid $primary;
+
+    p {
+      margin: 0;
+      font-style: italic;
+      color: $slate;
+    }
+  }
+
+  &__lesson-label {
+    display: block;
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: $primary;
+    margin-bottom: 0.3rem;
+  }
+}

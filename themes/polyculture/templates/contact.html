@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{# The contact page: book a call on the left, send a note on the right.
+   All copy lives in content/contact.md. js/offer-form.js sends the note
+   in place, the same way it sends the Groundwork booking form. #}
+
+{% block content %}
+{% set x = page.extra %}
+<article class="page contact">
+  <header class="page__header">
+    <div class="container">
+      <h1 class="page__title">{{ page.title }}</h1>
+      {% if page.description %}<p class="page__description">{{ page.description }}</p>{% endif %}
+    </div>
+  </header>
+
+  <div class="container contact__grid">
+    <div class="contact__main">
+      <div class="contact__prose">{{ page.content | safe }}</div>
+
+      <section class="contact__call">
+        <h2>{{ x.call.heading }}</h2>
+        <p>{{ x.call.body }}</p>
+        <a class="button button--primary" href="{{ x.call.url }}" target="_blank" rel="noopener">{{ x.call.button_label }}</a>
+      </section>
+
+      <dl class="contact__details">
+        {% for d in x.details %}
+        <div>
+          <dt>{{ d.label }}</dt>
+          <dd>{{ d.value | markdown(inline=true) | safe }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+
+    <section class="contact__note">
+      <h2>{{ x.form.heading }}</h2>
+      <form class="offer-form" method="post" action="{{ x.form.endpoint }}"
+            data-endpoint="{{ x.form.endpoint }}" data-email="{{ x.form.email }}" data-success="{{ x.form.success }}">
+        <input type="hidden" name="access_key" value="{{ x.form.access_key }}">
+        <input type="hidden" name="subject" value="{{ x.form.subject }}">
+        {# Web3Forms drops any submission that ticks this box. People never see it. #}
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+
+        <div class="offer-form__field">
+          <label for="note-name">Name</label>
+          <input id="note-name" type="text" name="name" autocomplete="name" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="note-email">Work email</label>
+          <input id="note-email" type="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="offer-form__field">
+          <label for="note-company">Company <span class="offer-form__optional">(optional)</span></label>
+          <input id="note-company" type="text" name="company" autocomplete="organization">
+        </div>
+        <div class="offer-form__field">
+          <label for="note-message">{{ x.form.message_label }}</label>
+          <textarea id="note-message" name="note" rows="5" required></textarea>
+        </div>
+
+        <button class="button button--primary offer-form__submit" type="submit">{{ x.form.button_label }}</button>
+      </form>
+      <p class="offer-form__status" role="status" tabindex="-1"></p>
+    </section>
+  </div>
+</article>
+
+<script src="{{ get_url(path='js/offer-form.js') }}" defer></script>
+{% endblock %}

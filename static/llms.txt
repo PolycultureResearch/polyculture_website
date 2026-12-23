@@ -2,7 +2,7 @@
 
 > Data science and analytics consulting for sustainability-focused companies. We help growing businesses measure what matters — both the KPIs that drive decisions and the environmental metrics that matter for the planet.
 
-Polyculture Research is based in Petaluma, California and works with clients across the US. Founded by Devon Sampson Wills, PhD (Environmental Studies) with 10+ years of data science experience at fast-moving startups including VSCO.
+Polyculture Research is based in Petaluma, California and works with clients worldwide. Founded by Devon Sampson Wills, PhD (Environmental Studies) with 10+ years of data science experience at fast-moving startups including VSCO.
 
 We specialize in companies between $5M–$30M in annual revenue that are committed to sustainability — B Corps, environmental businesses, and mission-driven companies that need sophisticated analytics without a full in-house data team.
 
@@ -16,4 +16,4 @@ We specialize in companies between $5M–$30M in annual revenue that are committ
 
 ## Contact
 
-- [Contact](https://polycultureresearch.com/contact): Reach us at devon@polycultureresearch.com. Based in Petaluma, CA; working with clients nationwide.
+- [Contact](https://polycultureresearch.com/contact): Book a 20-minute call or send a note. Reach us at hello@polycultureresearch.com. Based in Petaluma, CA; working with clients worldwide.

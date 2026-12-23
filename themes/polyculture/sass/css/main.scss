@@ -1998,3 +1998,421 @@ blockquote {
     margin-bottom: 0.3rem;
   }
 }
+
+// ===========================================
+// Questions page (questions.html)
+// A cloud of speech bubbles. Picking one grows a path down the page:
+// the question, two cards, then a fork planted in a soil-colored band.
+// The bubbles are also used in the homepage teaser (.heard).
+// ===========================================
+
+// Deeper pink and blue than the brand accents, so white bubble text stays readable.
+$q-pink: #D9145F;
+$q-blue: #1B78B0;
+$q-stem: #5F8F4B;
+$q-leaf: #7BA864;
+$q-soil: #4A3B32;
+$q-shadow: rgba($slate, 0.14);
+
+// ---- Speech bubble ----
+.q-bubble {
+  position: relative;
+  display: block;
+  max-width: 320px;
+  margin: 0;
+  padding: 18px 24px;
+  border-radius: 30px;
+  font: 700 20px/1.25 $font-heading;
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-decoration: none;
+  color: $white;
+  background: $slate;
+  rotate: var(--r, 0deg);
+  transition: rotate 0.25s, translate 0.25s, scale 0.25s, box-shadow 0.25s;
+
+  // The tail. It flips sides on every other bubble.
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 34px;
+    width: 24px;
+    height: 20px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 8% 100%);
+  }
+
+  &:nth-child(even)::after {
+    left: auto;
+    right: 34px;
+    scale: -1 1;
+  }
+
+  &:hover {
+    color: $white;
+    rotate: 0deg;
+    translate: 0 -5px;
+    box-shadow: 0 16px 30px rgba($slate, 0.2);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $slate;
+    outline-offset: 4px;
+  }
+
+  &--pink { background: $q-pink; }
+  &--blue { background: $q-blue; }
+
+  &--pale {
+    background: $white;
+    color: $slate;
+    box-shadow: 0 3px 14px $q-shadow;
+
+    &:hover { color: $slate; }
+  }
+
+  &--odd {
+    background: #F1ECE3;
+    color: $slate;
+
+    &:hover { color: $slate; }
+  }
+}
+
+// A loose row of bubbles, each tilted a little.
+.q-bubbles,
+.q-cloud:not(.is-packed) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 34px 22px;
+  text-wrap: pretty;
+}
+
+.q-bubbles,
+.q-cloud {
+  .q-bubble:nth-child(6n + 1) { --r: -2deg; }
+  .q-bubble:nth-child(6n + 2) { --r: 1.5deg; }
+  .q-bubble:nth-child(6n + 3) { --r: -1deg; }
+  .q-bubble:nth-child(6n + 4) { --r: 2deg; }
+  .q-bubble:nth-child(6n + 5) { --r: -1.5deg; }
+  .q-bubble:nth-child(6n) { --r: 1deg; }
+}
+
+// ---- The cloud ----
+.questions {
+  [hidden] { display: none !important; }
+  * { min-width: 0; }
+}
+
+.q-field {
+  padding-top: 1.5rem;
+  text-align: center;
+
+  &__title {
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  &__hint {
+    font-size: 17px;
+    color: #5b6770;
+    text-wrap: balance;
+    margin: 26px auto 0;
+  }
+}
+
+.q-cloud {
+  position: relative;
+  margin-top: 26px;
+}
+
+// js/questions.js adds .is-packed once it has sized and placed every bubble.
+// --f is the type size, --m the widest a bubble may get, --t and --w its drift timing.
+.q-cloud.is-packed .q-bubble {
+  position: absolute;
+  width: max-content;
+  max-width: min(var(--m), 88%);
+  padding: 0.85em 1.15em;
+  border-radius: 1.5em;
+  font-size: var(--f);
+  text-wrap: balance;
+  animation: q-pop 0.5s both cubic-bezier(0.3, 1.5, 0.6, 1), q-drift var(--t) 1s ease-in-out infinite alternate;
+  animation-delay: var(--w), 1s;
+
+  &:hover,
+  &:focus-visible {
+    animation-play-state: running, paused;
+    translate: none;
+    scale: 1.06;
+    z-index: 2;
+  }
+}
+
+@keyframes q-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes q-drift { from { translate: 0 -4px; } to { translate: 0 4px; } }
+@keyframes q-grow { from { transform: scaleY(0); } }
+@keyframes q-up { from { opacity: 0; transform: translateY(14px); } }
+
+// ---- One question's path ----
+.q-path {
+  padding-top: 10px;
+  text-align: center;
+
+  &__back {
+    display: inline-block;
+    font: 600 17px $font-heading;
+    padding: 12px 0;
+  }
+}
+
+// The picked question, large. `q` is the name the bubble morphs under.
+.q-bubble.q-path__big {
+  max-width: 640px;
+  margin: 18px auto 0;
+  padding: 28px 34px;
+  font-size: clamp(25px, 4.6vw, 38px);
+  line-height: 1.12;
+  font-weight: 800;
+  border-radius: 40px;
+  view-transition-name: q;
+
+  &::after {
+    left: 50%;
+    right: auto;
+    scale: 1;
+  }
+
+  &:hover {
+    translate: none;
+    box-shadow: none;
+  }
+
+  &.q-bubble--pale:hover { box-shadow: 0 3px 14px $q-shadow; }
+
+  + .q-stem { margin-top: 24px; }
+}
+
+::view-transition-group(q) { animation-duration: 0.45s; }
+
+// The stem between cards, with two leaves. --d staggers each piece down the page.
+.q-stem {
+  position: relative;
+  width: 6px;
+  height: 66px;
+  margin: auto;
+  background: $q-stem;
+  border-radius: 3px;
+  transform-origin: top;
+  animation: q-grow 0.4s both;
+  animation-delay: var(--d);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 15px;
+    background: $q-leaf;
+    border-radius: 100% 0 100% 0;
+  }
+
+  &::before { right: 4px; top: 18px; rotate: 14deg; }
+  &::after { left: 4px; top: 32px; scale: -1 1; rotate: -14deg; }
+}
+
+.q-node {
+  max-width: 640px;
+  margin: auto;
+  background: $white;
+  border: 1px solid #DEDCD6;
+  border-radius: 18px;
+  padding: 22px 26px;
+  text-align: left;
+  animation: q-up 0.45s both;
+  animation-delay: var(--d);
+
+  h2 { font-size: 22px; margin: 0 0 8px; }
+  p { margin: 0; }
+}
+
+// "Where to start": the stem forks into two options.
+.q-start {
+  background: $q-soil;
+  padding-bottom: 56px;
+
+  > .container { max-width: 940px; }
+
+  h2 {
+    color: $white;
+    font-size: 28px;
+    margin: 0;
+    padding-top: 8px;
+  }
+}
+
+.q-fork {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  padding-top: 44px;
+  animation: q-up 0.45s both;
+  animation-delay: var(--d);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 25%;
+    right: 25%;
+    height: 26px;
+    border: 6px solid $q-leaf;
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 18px;
+    background: $q-leaf;
+    border-radius: 3px 3px 0 0;
+  }
+}
+
+// The condition and its card share rows across the two options, so they line up.
+.q-opt {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.q-if {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  background: $q-leaf;
+  color: #15210f;
+  font: 600 17px/1.3 $font-heading;
+  border-radius: 16px;
+  padding: 12px 18px;
+}
+
+.q-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  background: $cream;
+  border-radius: 18px;
+  padding: 24px 26px;
+  margin-top: 14px;
+
+  h3 { font-size: 27px; font-weight: 800; margin: 0; }
+  p { line-height: 1.5; margin: 0; }
+
+  &__meta {
+    font-family: $font-heading;
+    font-size: 17px;
+    font-weight: 600;
+    color: $slate;
+  }
+
+  .button {
+    margin-top: auto;
+    text-align: center;
+  }
+}
+
+.q-more {
+  padding-top: 48px;
+  padding-bottom: 24px;
+  text-align: center;
+
+  h2 { font-size: 24px; margin: 0; }
+  .q-bubbles { margin-top: 26px; }
+}
+
+@media (max-width: 700px) {
+  .q-fork {
+    grid-template-columns: 1fr;
+    padding-top: 26px;
+
+    &::before {
+      left: calc(50% - 3px);
+      right: auto;
+      width: 0;
+      height: 28px;
+      top: 0;
+      border-width: 0 0 0 6px;
+      border-radius: 0;
+    }
+
+    &::after { display: none; }
+  }
+
+  .q-opt { display: block; }
+  .q-opt + .q-opt { margin-top: 28px; }
+  .q-bubble { max-width: 100%; }
+  .q-bubbles { gap: 32px 14px; }
+  .q-bubble.q-path__big { padding: 24px 26px; }
+  .q-node, .q-card { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questions, .heard {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+// ---- Homepage teaser (index.html): a few bubbles that link into the page ----
+// It follows the intro band, which is the same cream, so it needs no top padding.
+.heard {
+  padding-top: 0;
+  text-align: center;
+
+  h2 { margin-bottom: 2.25rem; }
+
+  // Narrow enough that four bubbles sit two and two.
+  .q-bubbles {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  &__more {
+    margin: 2.75rem 0 0;
+    font-family: $font-heading;
+    font-weight: 600;
+  }
+}
+
+// A quieter second link under a CTA band's button, or under a section.
+.cta-band .cta-band__alt {
+  margin: 1.25rem auto 0;
+  font-size: 1rem;
+
+  a {
+    color: $white;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.offer-quotes__more {
+  margin: 2rem 0 0;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 0.98rem;
+}

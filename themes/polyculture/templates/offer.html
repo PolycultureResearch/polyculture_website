@@ -66,6 +66,9 @@
         </div>
         {% endfor %}
       </div>
+      {% if x.familiar.link_url %}
+      <p class="offer-quotes__more"><a href="{{ x.familiar.link_url }}">{{ x.familiar.link_label }} &rarr;</a></p>
+      {% endif %}
     </div>
   </section>
   {% endif %}

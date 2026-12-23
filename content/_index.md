@@ -17,6 +17,13 @@ services_eyebrow = "What we do"
 services_heading = "We build trustworthy data systems."
 services_intro = "From critical metrics to advanced statistics and machine learning — we meet you where your stack is."
 
+# Questions teaser, shown between the intro and the services.
+# This block starts a table, so it has to come after the plain keys above.
+# ids picks questions from content/questions.md, in the order listed here.
+[extra.heard]
+ids = ["numbers", "chat", "sheet", "hire"]
+link_label = "See all the questions"
+
 # Service cards. icon = infrastructure | analytics | predictive | sustainability
 [[extra.services]]
 icon = "infrastructure"

@@ -38,6 +38,26 @@
 {% endif %}
 
 {# ============================================================
+   QUESTIONS TEASER  — a few bubbles from content/questions.md.
+   Pick which ones in content/_index.md [extra.heard]
+   ============================================================ #}
+{% if section.extra.heard %}
+{% set heard = section.extra.heard %}
+{% set qpage = get_page(path="questions.md") %}
+<section class="band band--cream heard">
+  <div class="band__inner">
+    <h2>{{ qpage.title }}</h2>
+    <nav class="q-bubbles" aria-label="Questions">
+      {% for id in heard.ids %}{% for q in qpage.extra.questions %}{% if q.id == id -%}
+      <a class="q-bubble q-bubble--{{ q.color }}" href="{{ qpage.permalink }}#{{ q.id }}">&ldquo;{{ q.question }}&rdquo;</a>
+      {% endif %}{% endfor %}{% endfor -%}
+    </nav>
+    <p class="heard__more"><a href="{{ qpage.permalink }}">{{ heard.link_label }} &rarr;</a></p>
+  </div>
+</section>
+{% endif %}
+
+{# ============================================================
    SERVICES  — cards. Edit in content/_index.md [[extra.services]]
    ============================================================ #}
 {% if section.extra.services %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{# A cloud of questions people ask at work. Picking one grows a path from
+   the question to the data problem behind it, what works, and a fork
+   showing which offer to start with.
+   All copy lives in content/questions.md. js/questions.js lays out the
+   cloud and fills in the path; the question in view is the URL's #id. #}
+
+{% block content %}
+{% set x = page.extra %}
+<article class="questions">
+
+  {# ---------------- The cloud ---------------- #}
+  <section class="q-field" id="q-field">
+    <div class="container">
+      <h1 class="q-field__title">{{ page.title }}</h1>
+      {# Plain links first, so the questions are on the page before the script runs. #}
+      <nav class="q-cloud" id="q-cloud" aria-label="Questions">
+        {% for q in x.questions -%}
+        <a class="q-bubble q-bubble--{{ q.color }}" href="#{{ q.id }}" data-k="{{ q.id }}">&ldquo;{{ q.question }}&rdquo;</a>
+        {% endfor -%}
+        <a class="q-bubble q-bubble--odd" href="{{ x.other.url }}">&ldquo;{{ x.other.question }}&rdquo;</a>
+      </nav>
+      <p class="q-field__hint">{{ x.hint }}</p>
+    </div>
+  </section>
+
+  {# ---------------- One question's path ---------------- #}
+  <section class="q-path" id="q-path" hidden aria-live="polite">
+    <div class="container">
+      <a class="q-path__back" href="#all">&larr; {{ x.back_label }}</a>
+      <h1 class="q-bubble q-path__big" id="q-big" tabindex="-1"></h1>
+      <div class="q-stem" style="--d:.3s"></div>
+      <div class="q-node" style="--d:.5s"><h2>{{ x.why_heading }}</h2><p id="q-why"></p></div>
+      <div class="q-stem" style="--d:.8s"></div>
+      <div class="q-node" style="--d:1s"><h2>{{ x.how_heading }}</h2><p id="q-how"></p></div>
+      <div class="q-stem" style="--d:1.3s"></div>
+    </div>
+    <div class="q-start">
+      <div class="container">
+        <h2>{{ x.start_heading }}</h2>
+        <div class="q-fork" id="q-fork" style="--d:1.5s"></div>
+      </div>
+    </div>
+    <div class="q-more container">
+      <h2>{{ x.related_heading }}</h2>
+      <nav class="q-bubbles" id="q-related" aria-label="Related questions"></nav>
+    </div>
+  </section>
+
+</article>
+
+<script type="application/json" id="q-data">{{ x | json_encode | safe }}</script>
+<script src="{{ get_url(path='js/questions.js') }}" defer></script>
+{% endblock %}

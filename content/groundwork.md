@@ -41,6 +41,9 @@ label = "The plan is yours, whoever builds it"
 # Each title is something a buyer says. The template adds the quotation marks.
 [extra.familiar]
 heading = "Sound familiar? You're not alone."
+# The link under the three cards.
+link_label = "More questions like these"
+link_url = "/questions/"
 
 [[extra.familiar.items]]
 title = "Why don't these numbers match?"

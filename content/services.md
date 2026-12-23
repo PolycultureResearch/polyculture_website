@@ -60,6 +60,9 @@ title = "Not sure where to start?"
 text = "Start with Groundwork. In one week, you'll know what to fix first and how to fix it."
 button_label = "See if Groundwork is right for you"
 button_url = "/groundwork/"
+# A second, quieter link under the button.
+link_label = "Or start from a question you keep hearing"
+link_url = "/questions/"
 +++
 
 {% <band bg="white"> %}
